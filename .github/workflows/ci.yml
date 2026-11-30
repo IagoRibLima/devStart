@@ -64,5 +64,5 @@ jobs:
         if: steps.token.outputs.ok == 'true'
         run: >
           ./mvnw -B verify
-          org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
           -Dsonar.qualitygate.wait=true
