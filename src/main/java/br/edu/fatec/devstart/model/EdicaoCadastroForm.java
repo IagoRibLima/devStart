@@ -5,6 +5,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Objeto de dados (DTO) usado no formulário de edição cadastral.
+ * Expõe apenas os campos editáveis (nome, e-mail e telefone) com suas regras de validação.
+ */
 public class EdicaoCadastroForm {
 
 	@NotBlank(message = "Informe o nome completo")
@@ -18,6 +22,7 @@ public class EdicaoCadastroForm {
 	@Size(max = 255, message = "O e-mail deve ter no máximo 255 caracteres")
 	private String email;
 
+	// Telefone é opcional; quando informado, aceita de 8 a 20 caracteres válidos
 	@Size(max = 20, message = "O telefone deve ter no máximo 20 caracteres")
 	@Pattern(
 			regexp = "^$|^[0-9()\\s+-]{8,20}$",
@@ -27,6 +32,7 @@ public class EdicaoCadastroForm {
 	public EdicaoCadastroForm() {
 	}
 
+	// Preenche o formulário a partir dos dados atuais da inscrição no banco
 	public static EdicaoCadastroForm fromInscricao(Inscricao inscricao) {
 		EdicaoCadastroForm form = new EdicaoCadastroForm();
 		form.setNome(inscricao.getNome());
@@ -39,6 +45,7 @@ public class EdicaoCadastroForm {
 		return nome;
 	}
 
+	// Remove espaços extras nas pontas ao receber o valor do formulário
 	public void setNome(String nome) {
 		this.nome = nome == null ? null : nome.trim();
 	}

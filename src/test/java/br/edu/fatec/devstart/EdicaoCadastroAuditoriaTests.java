@@ -29,6 +29,10 @@ import br.edu.fatec.devstart.model.Inscricao;
 import br.edu.fatec.devstart.repository.AuditoriaInscricaoRepository;
 import br.edu.fatec.devstart.repository.InscricaoRepository;
 
+/**
+ * Testes automatizados (funcionais e de validação/exceção) do módulo da Dupla 02.
+ * Usa banco H2 em memória para rodar de forma isolada sem mexer nos arquivos locais.
+ */
 @SpringBootTest
 @TestPropertySource(properties = {
 		"spring.datasource.url=jdbc:h2:mem:devstart_edicao_test;DB_CLOSE_DELAY=-1"
@@ -46,6 +50,7 @@ class EdicaoCadastroAuditoriaTests {
 
 	private MockMvc mockMvc;
 
+	// Limpa o banco em memória antes de cada teste
 	@BeforeEach
 	void setUp() {
 		this.mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
@@ -53,6 +58,7 @@ class EdicaoCadastroAuditoriaTests {
 		inscricaoRepository.deleteAll();
 	}
 
+	// Cria uma inscrição fictícia para os cenários de teste
 	private Inscricao criarInscricaoFicticia() {
 		Inscricao inscricao = new Inscricao();
 		inscricao.setNome("Lucas Almeida");
@@ -63,6 +69,7 @@ class EdicaoCadastroAuditoriaTests {
 		return inscricaoRepository.save(inscricao);
 	}
 
+	// Confere se o GET carrega corretamente os dados do participante no formulário
 	@Test
 	void deveCarregarFormularioDeEdicaoParaParticipanteExistente() throws Exception {
 		Inscricao salva = criarInscricaoFicticia();
@@ -76,6 +83,7 @@ class EdicaoCadastroAuditoriaTests {
 				.andExpect(content().string(containsString("(12) 99111-2222")));
 	}
 
+	// Teste funcional: edita o telefone e confere cadastro atualizado + registro de auditoria
 	@Test
 	void deveEditarTelefoneERegistrarAuditoriaComVersaoAnteriorEResumo() throws Exception {
 		Inscricao salva = criarInscricaoFicticia();
@@ -116,6 +124,7 @@ class EdicaoCadastroAuditoriaTests {
 				.andExpect(content().string(containsString("1 alteração")));
 	}
 
+	// Confere edição simultânea de nome, e-mail e telefone no resumo da auditoria
 	@Test
 	void deveEditarNomeEmailETelefoneRegistrandoResumoCompleto() throws Exception {
 		Inscricao salva = criarInscricaoFicticia();
@@ -141,6 +150,7 @@ class EdicaoCadastroAuditoriaTests {
 		assertTrue(resumo.contains("Telefone:"));
 	}
 
+	// Garante que enviar os mesmos dados sem alterações não gera auditoria duplicada
 	@Test
 	void naoDeveCriarAuditoriaQuandoNaoHouverAlteracoes() throws Exception {
 		Inscricao salva = criarInscricaoFicticia();
@@ -155,6 +165,7 @@ class EdicaoCadastroAuditoriaTests {
 		assertEquals(0, auditoriaRepository.count());
 	}
 
+	// Teste de validação: e-mail inválido retorna erro amigável sem alterar o banco
 	@Test
 	void deveRetornarRespostaAmigavelSemAlterarRegistroQuandoEmailInvalido() throws Exception {
 		Inscricao salva = criarInscricaoFicticia();
@@ -174,6 +185,7 @@ class EdicaoCadastroAuditoriaTests {
 		assertEquals(0, auditoriaRepository.count());
 	}
 
+	// Confere validação de nome em branco e telefone em formato inválido
 	@Test
 	void deveRejeitarNomeEmBrancoETelefoneInvalidoSemAlterarRegistro() throws Exception {
 		Inscricao salva = criarInscricaoFicticia();
@@ -192,6 +204,7 @@ class EdicaoCadastroAuditoriaTests {
 		assertEquals(0, auditoriaRepository.count());
 	}
 
+	// Teste de exceção: ID inexistente retorna 404 amigável sem alterar o banco
 	@Test
 	void deveRetornarRespostaAmigavelQuandoIdInexistenteNoGetENoPost() throws Exception {
 		criarInscricaoFicticia();
@@ -214,11 +227,55 @@ class EdicaoCadastroAuditoriaTests {
 		assertEquals(0, auditoriaRepository.count());
 	}
 
+	// Confere resposta amigável (400) quando o ID na URL não é um número
 	@Test
 	void deveRetornarRespostaAmigavelQuandoIdNaoForNumerico() throws Exception {
 		mockMvc.perform(get("/modulos/cadastros/abc/editar"))
 				.andExpect(status().isBadRequest())
 				.andExpect(view().name("modulos/cadastros/nao-encontrado"))
 				.andExpect(content().string(containsString("Identificador inválido")));
+	}
+
+	// Confere a rota intermediária /modulos/cadastros listando os participantes cadastrados
+	@Test
+	void deveExibirCentralDeCadastrosNaRotaIntermediaria() throws Exception {
+		Inscricao salva = criarInscricaoFicticia();
+
+		mockMvc.perform(get("/modulos/cadastros"))
+				.andExpect(status().isOk())
+				.andExpect(view().name("modulos/cadastros/lista"))
+				.andExpect(model().attributeExists("inscricoes"))
+				.andExpect(content().string(containsString("Lucas Almeida")))
+				.andExpect(content().string(containsString("/modulos/cadastros/" + salva.getId() + "/editar")));
+	}
+
+	// Confere redirecionamento automático de /modulos/cadastros/{id} para /modulos/cadastros/{id}/editar
+	@Test
+	void deveRedirecionarRotaIntermediariaComIdParaTelaDeEdicao() throws Exception {
+		Inscricao salva = criarInscricaoFicticia();
+
+		mockMvc.perform(get("/modulos/cadastros/{id}", salva.getId()))
+				.andExpect(status().is3xxRedirection())
+				.andExpect(redirectedUrl("/modulos/cadastros/" + salva.getId() + "/editar"));
+	}
+
+	// Confere a busca por ID via /modulos/cadastros/buscar para ID válido e inválido
+	@Test
+	void deveProcessarBuscaPorIdValidoETratarIdInvalido() throws Exception {
+		Inscricao salva = criarInscricaoFicticia();
+
+		mockMvc.perform(get("/modulos/cadastros/buscar").param("id", String.valueOf(salva.getId())))
+				.andExpect(status().is3xxRedirection())
+				.andExpect(redirectedUrl("/modulos/cadastros/" + salva.getId() + "/editar"));
+
+		mockMvc.perform(get("/modulos/cadastros/buscar").param("id", "abc"))
+				.andExpect(status().is3xxRedirection())
+				.andExpect(redirectedUrl("/modulos/cadastros"))
+				.andExpect(flash().attributeExists("mensagemErro"));
+
+		mockMvc.perform(get("/modulos/cadastros/buscar").param("id", ""))
+				.andExpect(status().is3xxRedirection())
+				.andExpect(redirectedUrl("/modulos/cadastros"))
+				.andExpect(flash().attributeExists("mensagemErro"));
 	}
 }

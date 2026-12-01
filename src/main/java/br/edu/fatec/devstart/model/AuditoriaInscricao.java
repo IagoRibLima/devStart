@@ -13,6 +13,10 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
+/**
+ * Entidade que guarda o histórico de alterações (auditoria) de uma inscrição.
+ * Cada registro salva os dados antes e depois da edição, o resumo e a data/hora.
+ */
 @Entity
 @Table(name = "auditoria_inscricao")
 public class AuditoriaInscricao {
@@ -21,10 +25,12 @@ public class AuditoriaInscricao {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	// Relacionamento N:1 — várias auditorias podem pertencer à mesma inscrição
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "inscricao_id", nullable = false)
 	private Inscricao inscricao;
 
+	// Dados salvos antes da edição (versão anterior)
 	@Column(name = "nome_anterior", nullable = false, length = 150)
 	private String nomeAnterior;
 
@@ -34,6 +40,7 @@ public class AuditoriaInscricao {
 	@Column(name = "telefone_anterior", length = 20)
 	private String telefoneAnterior;
 
+	// Dados salvos após a edição (versão atualizada)
 	@Column(name = "nome_novo", nullable = false, length = 150)
 	private String nomeNovo;
 
@@ -43,15 +50,18 @@ public class AuditoriaInscricao {
 	@Column(name = "telefone_novo", length = 20)
 	private String telefoneNovo;
 
+	// Texto resumindo quais campos foram modificados
 	@Column(name = "resumo_alteracao", nullable = false, length = 500)
 	private String resumoAlteracao;
 
+	// Data e hora em que a alteração foi gravada
 	@Column(name = "data_alteracao", nullable = false)
 	private LocalDateTime dataAlteracao;
 
 	public AuditoriaInscricao() {
 	}
 
+	// Garante que a data/hora seja preenchida automaticamente antes de salvar no banco
 	@PrePersist
 	void preencherDataAlteracao() {
 		if (this.dataAlteracao == null) {

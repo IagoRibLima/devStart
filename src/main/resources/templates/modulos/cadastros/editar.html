@@ -4,21 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Cadastro - DevStart Academy</title>
+    <!-- Reaproveita o CSS global do sistema e aplica os estilos específicos do módulo -->
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/cadastros.css}">
 </head>
 <body>
+    <!-- Cabeçalho padrão com links de navegação -->
     <header id="main-header">
         <div class="container header-inner">
             <a th:href="@{/}" class="logo-text logo-link">🚀 DevStart Academy</a>
             <nav class="header-nav" aria-label="Navegação principal">
                 <a th:href="@{/}">Nova inscrição</a>
                 <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/cadastros}" class="nav-active">Edição cadastral</a>
             </nav>
         </div>
     </header>
 
     <main class="container cadastro-main">
+        <!-- Título da página e identificador do participante -->
         <div class="page-header">
             <div>
                 <h1>Edição cadastral do participante</h1>
@@ -29,11 +33,13 @@
             <span class="id-badge" th:text="'ID #' + ${inscricao.id}">ID #1</span>
         </div>
 
+        <!-- Mensagens de retorno (sucesso, aviso sem mudanças ou erro de validação) -->
         <div class="alert alert-success" role="status" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
         <div class="alert alert-info" role="status" th:if="${mensagemInfo}" th:text="${mensagemInfo}"></div>
         <div class="alert alert-error" role="alert" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
 
         <div class="cadastro-grid">
+            <!-- Formulário de edição dos campos permitidos -->
             <section class="card" aria-labelledby="titulo-formulario">
                 <h2 id="titulo-formulario">Dados editáveis</h2>
                 <p class="card-description">
@@ -89,11 +95,12 @@
 
                     <div class="form-actions">
                         <button type="submit" class="btn-primary">Salvar alterações</button>
-                        <a th:href="@{/inscricoes}" class="btn-secondary">Voltar para inscrições</a>
+                        <a th:href="@{/modulos/cadastros}" class="btn-secondary">Voltar aos cadastros</a>
                     </div>
                 </form>
             </section>
 
+            <!-- Card lateral exibindo os dados atualmente salvos no banco -->
             <aside class="card" aria-labelledby="titulo-resumo-atual">
                 <h2 id="titulo-resumo-atual">Registro atual no banco</h2>
                 <p class="card-description">
@@ -131,6 +138,7 @@
             </aside>
         </div>
 
+        <!-- Tabela com o histórico de auditoria (versão anterior, nova versão e resumo) -->
         <section class="card" aria-labelledby="titulo-auditoria">
             <div class="section-title-row">
                 <h2 id="titulo-auditoria">Histórico de auditoria</h2>

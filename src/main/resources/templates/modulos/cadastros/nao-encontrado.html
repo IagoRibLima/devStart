@@ -8,16 +8,19 @@
     <link rel="stylesheet" th:href="@{/css/cadastros.css}">
 </head>
 <body>
+    <!-- Cabeçalho padrão -->
     <header id="main-header">
         <div class="container header-inner">
             <a th:href="@{/}" class="logo-text logo-link">🚀 DevStart Academy</a>
             <nav class="header-nav" aria-label="Navegação principal">
                 <a th:href="@{/}">Nova inscrição</a>
                 <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/cadastros}">Edição cadastral</a>
             </nav>
         </div>
     </header>
 
+    <!-- Mensagem amigável exibida quando o ID não existe (404) ou é inválido (400) -->
     <main class="container cadastro-main">
         <section class="card not-found-card" role="alert">
             <span class="not-found-badge">Cadastro indisponível</span>
@@ -26,8 +29,9 @@
                 Não foi possível localizar o participante informado.
             </p>
             <div class="not-found-actions">
-                <a th:href="@{/inscricoes}" class="btn-primary">Ver lista de inscrições</a>
-                <a th:href="@{/}" class="btn-secondary">Ir para página inicial</a>
+                <a th:href="@{/modulos/cadastros}" class="btn-primary">Localizar outro participante</a>
+                <a th:href="@{/inscricoes}" class="btn-secondary">Ver lista de inscrições</a>
+                <a th:href="@{/}" class="btn-secondary">Página inicial</a>
             </div>
         </section>
     </main>

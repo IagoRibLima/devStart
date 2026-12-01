@@ -29,8 +29,10 @@
     transition: color 0.2s;
 }
 
-.header-nav a:hover {
+.header-nav a:hover,
+.header-nav a.nav-active {
     color: var(--primary-color);
+    font-weight: 600;
 }
 
 .cadastro-main {
@@ -357,6 +359,65 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
+}
+
+/* Formulário de busca rápida por ID e botão de edição na tabela */
+.busca-id-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.busca-id-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 220px;
+    max-width: 320px;
+}
+
+.busca-id-campo label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.busca-id-campo input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.busca-id-campo input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.btn-table-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #eef2ff;
+    color: var(--primary-color);
+    border: 1px solid #c7d2fe;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-table-edit:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
 }
 
 @media (min-width: 860px) {

@@ -20,7 +20,8 @@ Para atender ao requisito de editar os dados cadastrais do participante (`nome`,
 | Model (Form/DTO) | `src/main/java/br/edu/fatec/devstart/model/EdicaoCadastroForm.java` | Objeto de formulário com validações Bean Validation para `nome`, `email` e `telefone` |
 | Repository | `src/main/java/br/edu/fatec/devstart/repository/AuditoriaInscricaoRepository.java` | Persistência e consulta do histórico de auditoria por `inscricao_id` em ordem decrescente |
 | Service | `src/main/java/br/edu/fatec/devstart/service/EdicaoCadastroService.java` | Regras de negócio transacionais: comparação de campos, atualização do cadastro e gravação da auditoria |
-| Controller | `src/main/java/br/edu/fatec/devstart/controller/EdicaoCadastroController.java` | Rotas `GET /modulos/cadastros/{id}/editar` e `POST /modulos/cadastros/{id}/editar`, além de tratamento amigável de erros |
+| Controller | `src/main/java/br/edu/fatec/devstart/controller/EdicaoCadastroController.java` | Rotas obrigatórias `GET/POST /modulos/cadastros/{id}/editar` e rotas intermediárias (`/modulos/cadastros`, `/modulos/cadastros/buscar`, `/modulos/cadastros/{id}`) |
+| Template HTML | `src/main/resources/templates/modulos/cadastros/lista.html` | Central do módulo com busca por ID e listagem de participantes com acesso rápido à edição |
 | Template HTML | `src/main/resources/templates/modulos/cadastros/editar.html` | Formulário de edição, resumo do registro atual e tabela de histórico de auditoria |
 | Template HTML | `src/main/resources/templates/modulos/cadastros/nao-encontrado.html` | Página amigável para ID inexistente (404) ou identificador inválido (400) |
 | CSS | `src/main/resources/static/css/cadastros.css` | Estilos específicos do módulo, reutilizando variáveis e identidade visual de `style.css` |
