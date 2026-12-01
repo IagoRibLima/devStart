@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participante não encontrado - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/cadastros.css}">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container header-inner">
+            <a th:href="@{/}" class="logo-text logo-link">🚀 DevStart Academy</a>
+            <nav class="header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container cadastro-main">
+        <section class="card not-found-card" role="alert">
+            <span class="not-found-badge">Cadastro indisponível</span>
+            <h1 th:text="${tituloErro ?: 'Participante não encontrado'}">Participante não encontrado</h1>
+            <p th:text="${mensagemErro ?: 'Não foi possível localizar o participante informado. Nenhuma alteração foi realizada.'}">
+                Não foi possível localizar o participante informado.
+            </p>
+            <div class="not-found-actions">
+                <a th:href="@{/inscricoes}" class="btn-primary">Ver lista de inscrições</a>
+                <a th:href="@{/}" class="btn-secondary">Ir para página inicial</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

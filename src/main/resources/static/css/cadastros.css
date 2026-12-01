@@ -1,0 +1,366 @@
+/* ==========================================================================
+   Estilos específicos do módulo de Edição Cadastral com Auditoria (Dupla 02)
+   Reaproveita as variáveis e o padrão visual definidos em style.css
+   ========================================================================== */
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.logo-link {
+    text-decoration: none;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.header-nav a:hover {
+    color: var(--primary-color);
+}
+
+.cadastro-main {
+    padding-top: 36px;
+    padding-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.page-header h1 {
+    font-size: 1.9rem;
+    line-height: 1.25;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.page-subtitle {
+    color: var(--text-light);
+    font-size: 0.98rem;
+}
+
+.id-badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: #eef2ff;
+    color: var(--primary-color);
+    border: 1px solid #c7d2fe;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+/* Alertas amigáveis */
+.alert {
+    padding: 14px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: var(--secondary-color);
+    color: #065f46;
+}
+
+.alert-error {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+    color: #991b1b;
+}
+
+.alert-info {
+    background-color: #eff6ff;
+    border-color: #bfdbfe;
+    border-left-color: #2563eb;
+    color: #1e40af;
+}
+
+/* Grid principal do formulário + resumo */
+.cadastro-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    font-size: 0.92rem;
+    color: var(--text-light);
+    margin-bottom: 22px;
+}
+
+/* Complemento aos inputs do style.css (inclui type="tel" e estado de erro) */
+.form-group input[type="tel"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input.input-error {
+    border-color: #dc2626;
+    background-color: #fffafa;
+}
+
+.form-group input.input-error:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.field-error {
+    color: #dc2626;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.field-hint {
+    color: var(--text-light);
+    font-size: 0.82rem;
+}
+
+/* Botões */
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: var(--text-color);
+    padding: 12px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-body);
+    border-color: #d1d5db;
+}
+
+/* Dados atuais do participante */
+.meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.meta-item {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.meta-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.meta-item dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-light);
+}
+
+.meta-item dd {
+    font-size: 0.98rem;
+    color: var(--text-color);
+    margin-top: 2px;
+    word-break: break-word;
+}
+
+/* Seção de auditoria */
+.section-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.badge-count {
+    display: inline-block;
+    background-color: #ecfdf5;
+    color: var(--secondary-color);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.empty-state {
+    padding: 20px;
+    border-radius: 8px;
+    background-color: var(--bg-body);
+    border: 1px dashed var(--border-color);
+    color: var(--text-light);
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.auditoria-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.auditoria-table th,
+.auditoria-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+}
+
+.auditoria-table th {
+    background-color: var(--bg-body);
+    color: var(--text-light);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.auditoria-table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+.versao-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.86rem;
+}
+
+.versao-bloco span strong {
+    color: var(--text-light);
+}
+
+.resumo-texto {
+    font-weight: 500;
+    color: #111827;
+}
+
+/* Página de erro / não encontrado */
+.not-found-card {
+    max-width: 620px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.not-found-badge {
+    display: inline-block;
+    background-color: #fef2f2;
+    color: #dc2626;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.not-found-card h1 {
+    font-size: 1.75rem;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+.not-found-card p {
+    color: var(--text-light);
+    margin-bottom: 24px;
+}
+
+.not-found-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (min-width: 860px) {
+    .cadastro-grid {
+        grid-template-columns: 1.55fr 1fr;
+    }
+}
