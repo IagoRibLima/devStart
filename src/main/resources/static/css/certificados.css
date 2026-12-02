@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Estilos do módulo de Emissão de Certificado (Dupla 05)
+   Reaproveita as variáveis e o padrão visual de style.css
+   ========================================================================== */
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.logo-link {
+    text-decoration: none;
+}
+
+.header-nav {
+    display: flex;
+    gap: 18px;
+}
+
+.header-nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.header-nav a:hover,
+.header-nav a.nav-active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.certificados-main {
+    padding-top: 36px;
+    padding-bottom: 48px;
+}
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.alert-erro {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+.tabela-certificados {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+}
+
+.tabela-certificados th,
+.tabela-certificados td {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.btn-primary,
+.btn-secundario {
+    display: inline-block;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secundario {
+    background: var(--secondary-color);
+    color: #fff;
+}
+
+/* ---------- Página do certificado ---------- */
+
+.certificado-pagina {
+    padding: 32px 20px;
+}
+
+.certificado {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    background: #fff;
+    border: 8px double var(--primary-color);
+    text-align: center;
+}
+
+.certificado h1 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+}
+
+.certificado .texto {
+    margin-top: 24px;
+    font-size: 1.1rem;
+}
+
+.certificado .nome {
+    margin: 16px 0;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.certificado .rodape {
+    margin-top: 40px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.acoes-certificado {
+    max-width: 900px;
+    margin: 20px auto 0;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Na impressão, esconde botões e deixa só o certificado */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .certificado-pagina {
+        padding: 0;
+    }
+}
