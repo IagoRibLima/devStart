@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Presença - DevStart Academy</title>
+    <!-- Reaproveita o CSS global do sistema e aplica os estilos específicos do módulo -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/presencas.css}">
+</head>
+<body>
+    <!-- Cabeçalho padrão com links de navegação -->
+    <header id="main-header">
+        <div class="container pres-header-inner">
+            <a th:href="@{/}" class="logo-text pres-logo-link">🚀 DevStart Academy</a>
+            <nav class="pres-header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/presencas}" class="pres-nav-active">Presenças</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container pres-main">
+        <div class="pres-page-header">
+            <h1>Controle de presença</h1>
+            <p class="pres-subtitle">
+                Confirme a presença dos inscritos na masterclass e consulte quem já está presente e quem ainda está ausente.
+            </p>
+        </div>
+
+        <!-- Mensagens de retorno (sucesso ou erro, como registro duplicado) -->
+        <div class="pres-alert pres-alert-success" role="status"
+             th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+        <div class="pres-alert pres-alert-error" role="alert"
+             th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+        <!-- Totais -->
+        <section class="pres-resumo" aria-label="Resumo de presença">
+            <div class="pres-resumo-item">
+                <span class="pres-resumo-numero" id="total-inscritos" th:text="${totalInscritos}">0</span>
+                <span class="pres-resumo-rotulo">Inscritos</span>
+            </div>
+            <div class="pres-resumo-item pres-resumo-presente">
+                <span class="pres-resumo-numero" id="total-presentes" th:text="${totalPresentes}">0</span>
+                <span class="pres-resumo-rotulo">Presentes</span>
+            </div>
+            <div class="pres-resumo-item pres-resumo-ausente">
+                <span class="pres-resumo-numero" id="total-ausentes" th:text="${totalAusentes}">0</span>
+                <span class="pres-resumo-rotulo">Ausentes</span>
+            </div>
+        </section>
+
+        <!-- Ausentes: com botão para registrar a presença -->
+        <section class="pres-card" aria-labelledby="titulo-ausentes">
+            <div class="pres-section-title">
+                <h2 id="titulo-ausentes">Ausentes</h2>
+                <span class="pres-badge pres-badge-ausente"
+                      th:text="${totalAusentes} + (${totalAusentes} == 1 ? ' ausente' : ' ausentes')">0 ausentes</span>
+            </div>
+
+            <div class="pres-empty" th:if="${#lists.isEmpty(ausentes)}">
+                Nenhum ausente no momento. Todos os inscritos estão presentes.
+            </div>
+
+            <div class="pres-table-wrapper" th:unless="${#lists.isEmpty(ausentes)}">
+                <table class="pres-table" id="tabela-ausentes">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Nível</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="inscricao : ${ausentes}">
+                            <td><span class="pres-id-badge" th:text="'#' + ${inscricao.id}">#1</span></td>
+                            <td th:text="${inscricao.nome}">Lucas Almeida</td>
+                            <td th:text="${inscricao.email}">lucas.almeida@exemplo.com</td>
+                            <td th:text="${inscricao.nivel}">iniciante</td>
+                            <td>
+                                <form th:action="@{/modulos/presencas/{id}(id=${inscricao.id})}" method="post">
+                                    <button type="submit" class="pres-btn-presente">Marcar presente</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Presentes -->
+        <section class="pres-card" aria-labelledby="titulo-presentes">
+            <div class="pres-section-title">
+                <h2 id="titulo-presentes">Presentes</h2>
+                <span class="pres-badge pres-badge-presente"
+                      th:text="${totalPresentes} + (${totalPresentes} == 1 ? ' presente' : ' presentes')">0 presentes</span>
+            </div>
+
+            <div class="pres-empty" th:if="${#lists.isEmpty(presentes)}">
+                Nenhuma presença registrada até o momento.
+            </div>
+
+            <div class="pres-table-wrapper" th:unless="${#lists.isEmpty(presentes)}">
+                <table class="pres-table" id="tabela-presentes">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Presença confirmada em</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="presenca : ${presentes}">
+                            <td><span class="pres-id-badge" th:text="'#' + ${presenca.inscricao.id}">#1</span></td>
+                            <td th:text="${presenca.inscricao.nome}">Maria Souza</td>
+                            <td th:text="${presenca.inscricao.email}">maria.souza@exemplo.com</td>
+                            <td th:text="${#temporals.format(presenca.dataPresenca, 'dd/MM/yyyy HH:mm:ss')}">
+                                01/12/2026 20:00:00
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+        <p>Módulo de Controle de Presença.</p>
+    </footer>
+</body>
+</html>
