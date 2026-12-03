@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório CSV - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/relatorios.css}">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container rel-header">
+            <a th:href="@{/}" class="logo-text rel-logo">🚀 DevStart Academy</a>
+            <nav class="rel-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/relatorios}" class="rel-ativo">Relatório CSV</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container rel-main">
+        <div>
+            <h1>Relatório CSV de inscrições</h1>
+            <p class="rel-subtitulo">Filtre por nível e certificado, confira o resultado e exporte para CSV.</p>
+        </div>
+
+        <!-- Filtros -->
+        <section class="rel-card" aria-labelledby="titulo-filtros">
+            <h2 id="titulo-filtros">Filtros</h2>
+            <form th:action="@{/modulos/relatorios}" method="get" class="rel-filtros">
+                <div class="rel-campo">
+                    <label for="nivel">Nível</label>
+                    <select id="nivel" name="nivel">
+                        <option value="" th:selected="${#strings.isEmpty(nivel)}">Todos</option>
+                        <option value="iniciante" th:selected="${nivel == 'iniciante'}">Iniciante</option>
+                        <option value="basico" th:selected="${nivel == 'basico'}">Básico</option>
+                        <option value="intermediario" th:selected="${nivel == 'intermediario'}">Intermediário</option>
+                    </select>
+                </div>
+                <div class="rel-campo">
+                    <label for="certificado">Certificado</label>
+                    <select id="certificado" name="certificado">
+                        <option value="" th:selected="${#strings.isEmpty(certificado)}">Todos</option>
+                        <option value="sim" th:selected="${certificado == 'sim'}">Aceitaram</option>
+                        <option value="nao" th:selected="${certificado == 'nao'}">Não aceitaram</option>
+                    </select>
+                </div>
+                <button type="submit" class="rel-btn">Filtrar</button>
+                <a th:href="@{/modulos/relatorios}" class="rel-btn rel-btn-sec">Limpar</a>
+            </form>
+        </section>
+
+        <!-- Resultado + botão de exportar -->
+        <section class="rel-card" aria-labelledby="titulo-resultado">
+            <div class="rel-linha">
+                <h2 id="titulo-resultado">Resultado</h2>
+                <span class="rel-badge"
+                      th:text="${#lists.size(inscricoes)} + (${#lists.size(inscricoes)} == 1 ? ' inscrição' : ' inscrições')">0 inscrições</span>
+            </div>
+
+            <p class="rel-vazio" th:if="${#lists.isEmpty(inscricoes)}">
+                Nenhuma inscrição encontrada para os filtros selecionados.
+                Se exportar mesmo assim, o CSV conterá apenas o cabeçalho.
+            </p>
+
+            <div class="rel-tabela-wrapper" th:unless="${#lists.isEmpty(inscricoes)}">
+                <table class="rel-tabela">
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Nível</th><th>Certificado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="i : ${inscricoes}">
+                            <td th:text="${i.id}">1</td>
+                            <td th:text="${i.nome}">Nome</td>
+                            <td th:text="${i.email}">email@exemplo.com</td>
+                            <td th:text="${#strings.isEmpty(i.telefone) ? 'Não informado' : i.telefone}">-</td>
+                            <td th:text="${i.nivel}">iniciante</td>
+                            <td th:text="${i.aceitaCertificado ? 'Sim' : 'Não'}">Sim</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="rel-acoes">
+                <a class="rel-btn"
+                   th:href="@{/modulos/relatorios/csv(nivel=${nivel},certificado=${certificado})}">
+                    ⬇ Exportar CSV
+                </a>
+            </div>
+        </section>
+
+        <!-- Histórico de exportações -->
+        <section class="rel-card" aria-labelledby="titulo-historico">
+            <h2 id="titulo-historico">Histórico de exportações</h2>
+            <p class="rel-vazio" th:if="${#lists.isEmpty(historico)}">Nenhuma exportação realizada ainda.</p>
+
+            <div class="rel-tabela-wrapper" th:unless="${#lists.isEmpty(historico)}">
+                <table class="rel-tabela">
+                    <thead>
+                        <tr><th>Data / hora</th><th>Nível</th><th>Certificado</th><th>Linhas exportadas</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="h : ${historico}">
+                            <td th:text="${#temporals.format(h.dataExportacao, 'dd/MM/yyyy HH:mm:ss')}">02/12/2026 10:00:00</td>
+                            <td th:text="${h.filtroNivel == null ? 'Todos' : h.filtroNivel}">Todos</td>
+                            <td th:text="${h.filtroCertificado == null ? 'Todos' : (h.filtroCertificado == 'sim' ? 'Aceitaram' : 'Não aceitaram')}">Todos</td>
+                            <td th:text="${h.totalRegistros}">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+        <p>Módulo de Relatório CSV de Inscrições.</p>
+    </footer>
+</body>
+</html>
