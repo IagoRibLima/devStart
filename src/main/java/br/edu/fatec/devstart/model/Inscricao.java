@@ -81,12 +81,12 @@ public class Inscricao {
 	public void setAceitaCertificado(boolean aceitaCertificado) {
 		this.aceitaCertificado = aceitaCertificado;
 	}
-
+	
 	public String getTelefone() {
-		return telefone;
+    	return telefone;
 	}
 
 	public void setTelefone(String telefone) {
-		this.telefone = telefone;
+    	this.telefone = telefone;
 	}
 }
