@@ -14,9 +14,9 @@ import br.edu.fatec.devstart.repository.AtividadeAgendaRepository;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
-@SpringBootTest(properties =
-    "spring.datasource.url=jdbc:h2:mem:agenda_test;DB_CLOSE_DELAY=-1")
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:agenda_test;DB_CLOSE_DELAY=-1")
 class AgendaControllerTests {
 
     @Autowired
@@ -58,7 +58,7 @@ class AgendaControllerTests {
                 .andExpect(status().isOk())
                 .andExpect(view().name("agenda"))
                 .andExpect(model().attributeHasFieldErrors(
-                    "atividade", "duracaoMinutos"));
+                        "atividade", "duracaoMinutos"));
 
         assertThat(repository.count()).isZero();
     }
@@ -74,7 +74,44 @@ class AgendaControllerTests {
                 .andExpect(status().isOk())
                 .andExpect(view().name("agenda"))
                 .andExpect(model().attributeHasFieldErrors(
-                    "atividade", "titulo"));
+                        "atividade", "titulo"));
+
+        assertThat(repository.count()).isZero();
+    }
+
+    @Test
+    void deveListarAtividades() throws Exception {
+
+        mvc.perform(get("/modulos/agenda"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("agenda"))
+                .andExpect(model().attributeExists("atividades"))
+                .andExpect(model().attribute(
+                        "mostrarFormulario", false));
+    }
+
+    @Test
+    void deveAbrirFormulario() throws Exception {
+
+        mvc.perform(get("/modulos/agenda/novo"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("agenda"))
+                .andExpect(model().attributeExists("atividade"))
+                .andExpect(model().attribute(
+                        "mostrarFormulario", true));
+    }
+
+    @Test
+    void deveRejeitarDuracaoNegativa() throws Exception {
+
+        mvc.perform(post("/modulos/agenda")
+                .param("titulo", "Abertura")
+                .param("inicio", "2026-12-10T19:00")
+                .param("duracaoMinutos", "-10")
+                .param("responsavel", "Equipe A"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors(
+                        "atividade", "duracaoMinutos"));
 
         assertThat(repository.count()).isZero();
     }
