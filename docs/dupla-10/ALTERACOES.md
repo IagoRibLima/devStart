@@ -1,6 +1,6 @@
 # Dupla 10 — Painel de Indicadores
 
-Integrantes: dupla 10 (você e Rafael). Branch: `feature/10-painel-de-indicadores`.
+Integrantes: dupla 10. Branch: `feature/10-painel-de-indicadores`.
 
 ## 1. Justificativa da migração Flyway (V12)
 
