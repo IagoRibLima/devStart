@@ -12,7 +12,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import br.edu.fatec.devstart.model.IndicadorSalvo;
 import br.edu.fatec.devstart.service.IndicadoresService;
 
-// GET mostra o painel, POST guarda um retrato dos números
+// GET exibe o painel; POST salva o retrato
 @Controller
 @RequestMapping("/modulos/indicadores")
 public class IndicadoresController {

@@ -22,7 +22,6 @@
     <main class="container ind-main">
         <div class="ind-page-header">
             <h1>Painel de indicadores</h1>
-            <p class="ind-subtitle">Os números das inscrições agora. Clique em salvar para guardar um retrato deles.</p>
         </div>
 
         <div class="ind-alert ind-alert-success" role="status"
@@ -69,7 +68,7 @@
             </div>
 
             <div class="ind-empty" th:if="${#lists.isEmpty(historico)}">
-                Nenhum indicador salvo ainda. O botão acima cria o primeiro.
+                Nenhum indicador salvo.
             </div>
 
             <div class="ind-table-wrapper" th:unless="${#lists.isEmpty(historico)}">

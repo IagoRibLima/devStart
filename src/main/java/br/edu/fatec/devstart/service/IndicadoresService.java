@@ -25,7 +25,7 @@ public class IndicadoresService {
 		this.indicadorSalvoRepository = indicadorSalvoRepository;
 	}
 
-	// um findAll e acabou, o banco já fez a parte chata
+	// repositorio carrega as inscricoes
 	public IndicadorSalvo calcular() {
 		List<Inscricao> inscricoes = inscricaoRepository.findAll();
 
@@ -35,7 +35,7 @@ public class IndicadoresService {
 		long aceitaCertificado = 0;
 
 		for (Inscricao inscricao : inscricoes) {
-			// shortcut: só os 3 níveis do formulário; se aparecer outro, cria outra coluna
+			// tres niveis do formulario
 			if ("iniciante".equals(inscricao.getNivel())) {
 				iniciante++;
 			} else if ("basico".equals(inscricao.getNivel())) {
@@ -66,7 +66,7 @@ public class IndicadoresService {
 		return indicadorSalvoRepository.findAllByOrderByDataSalvamentoDescIdDesc();
 	}
 
-	// vazio = não tinha inscrição, então não grava nada
+	// sem inscricoes, retorna vazio
 	@Transactional
 	public Optional<IndicadorSalvo> salvar() {
 		IndicadorSalvo indicadores = calcular();

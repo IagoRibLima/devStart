@@ -10,7 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
-// retrato dos números na hora do clique; também serve pra mostrar na tela
+// entidade do retrato dos indicadores
 @Entity
 @Table(name = "indicador_salvo")
 public class IndicadorSalvo {
@@ -43,7 +43,7 @@ public class IndicadorSalvo {
 	public IndicadorSalvo() {
 	}
 
-	// se ninguém marcou a hora, marca agora
+	// data preenchida antes de gravar
 	@PrePersist
 	void preencherDataSalvamento() {
 		if (this.dataSalvamento == null) {

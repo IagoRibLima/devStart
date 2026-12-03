@@ -1,4 +1,4 @@
-/* estilo só do painel, o resto continua com o style.css original */
+/* estilos do modulo indicadores */
 .ind-header-inner {
     display: flex;
     flex-wrap: wrap;
@@ -36,11 +36,6 @@
 .ind-page-header h1 {
     font-size: 2rem;
     margin-bottom: 6px;
-}
-
-.ind-subtitle {
-    color: var(--text-light);
-    margin-bottom: 24px;
 }
 
 .ind-alert {

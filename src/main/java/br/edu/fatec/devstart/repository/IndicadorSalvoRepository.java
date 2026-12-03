@@ -9,6 +9,6 @@ import br.edu.fatec.devstart.model.IndicadorSalvo;
 public interface IndicadorSalvoRepository
 		extends JpaRepository<IndicadorSalvo, Long> {
 
-	// histórico: o salvamento mais recente aparece primeiro
+	// historico por data, mais recente primeiro
 	List<IndicadorSalvo> findAllByOrderByDataSalvamentoDescIdDesc();
 }
