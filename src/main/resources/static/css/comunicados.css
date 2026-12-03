@@ -1,0 +1,255 @@
+/* Dupla 07 - comunicados (usa as cores do style.css) */
+/* dupla 7 - comunicados - Murilo e Sarah */
+/* header */
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.logo-link {
+    text-decoration: none;
+}
+
+.header-nav {
+    display: flex;
+    gap: 18px;
+}
+
+.header-nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.header-nav a:hover,
+.header-nav a.nav-active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* pagina */
+
+.comunicados-main {
+    padding-top: 36px;
+    padding-bottom: 48px;
+}
+
+.comunicados-main h1 {
+    font-size: 1.9rem;
+    line-height: 1.25;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.comunicados-subtitulo {
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.comunicados-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.comunicados-acoes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* botoes */
+
+.btn-primary,
+.btn-contorno {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+    border: 1px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-contorno {
+    background: var(--bg-card);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-contorno:hover {
+    background: #eef2ff;
+}
+
+/* mensagens */
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 0 0 20px;
+    border-left: 4px solid transparent;
+}
+
+.alert-sucesso {
+    background: #ecfdf5;
+    color: #065f46;
+    border-left-color: var(--secondary-color);
+}
+
+.alert-erro {
+    background: #fef2f2;
+    color: #991b1b;
+    border-left-color: #dc2626;
+}
+
+.estado-vazio {
+    padding: 28px;
+    text-align: center;
+    color: var(--text-light);
+    background: var(--bg-card);
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+}
+
+/* lista publica */
+
+.lista-comunicados {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.comunicado-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 10px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.comunicado-data {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 4px;
+}
+
+.comunicado-card h2 {
+    font-size: 1.2rem;
+    color: #111827;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+/* pre-line pra manter as quebras de linha da mensagem */
+.comunicado-mensagem {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    color: var(--text-color);
+}
+
+/* formulario */
+
+.form-card {
+    max-width: 640px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* o style.css nao tem estilo pra textarea */
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    background-color: #fff;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-group input.input-erro,
+.form-group textarea.input-erro {
+    border-color: #dc2626;
+}
+
+/* no style.css o field-error so funciona no desktop */
+.field-error {
+    color: #dc2626;
+    font-size: 0.85em;
+}
+
+.form-acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+/* tabela do gerenciar */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.tabela-comunicados {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+}
+
+.tabela-comunicados th,
+.tabela-comunicados td {
+    overflow-wrap: anywhere;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabela-comunicados th {
+    background: #f3f4f6;
+}
+
+.badge-situacao {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.badge-ativo {
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.badge-desativado {
+    background: #f3f4f6;
+    color: #6b7280;
+}

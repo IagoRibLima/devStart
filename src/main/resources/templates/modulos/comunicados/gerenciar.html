@@ -1,0 +1,82 @@
+<!-- dupla 7 - comunicados - Murilo e Sarah -->
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar comunicados - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/comunicados.css}">
+</head>
+<body>
+    <!-- menu do topo, igual nas tres paginas -->
+    <header id="main-header">
+        <div class="container header-inner">
+            <a th:href="@{/}" class="logo-text logo-link">🚀 DevStart Academy</a>
+            <nav class="header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/comunicados}" class="nav-active">Comunicados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container comunicados-main">
+        <div class="comunicados-topo">
+            <div>
+                <h1>Gerenciar comunicados</h1>
+                <p class="comunicados-subtitulo">Todos os comunicados, inclusive os desativados. Os desativados não aparecem na lista pública.</p>
+            </div>
+            <div class="comunicados-acoes">
+                <a th:href="@{/modulos/comunicados/novo}" class="btn-primary">Novo comunicado</a>
+                <a th:href="@{/modulos/comunicados}" class="btn-contorno">Ver lista pública</a>
+            </div>
+        </div>
+
+        <!-- verde quando deu certo, vermelho quando deu erro -->
+        <div class="alert alert-sucesso" role="status" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+        <div class="alert alert-erro" role="alert" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+        <p class="estado-vazio" th:if="${#lists.isEmpty(comunicados)}">Nenhum comunicado cadastrado ainda.</p>
+
+        <div class="table-wrapper" th:unless="${#lists.isEmpty(comunicados)}">
+            <table class="tabela-comunicados">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Título</th>
+                        <th>Situação</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- uma linha pra cada comunicado, ativo ou nao -->
+                    <tr th:each="comunicado : ${comunicados}">
+                        <td th:text="${#temporals.format(comunicado.dataCriacao, 'dd/MM/yyyy HH:mm')}">03/12/2026 14:00</td>
+                        <td th:text="${comunicado.titulo}">Título</td>
+                        <td>
+                            <!-- etiqueta verde se ativo, cinza se desativado -->
+                            <span class="badge-situacao"
+                                  th:classappend="${comunicado.ativo} ? 'badge-ativo' : 'badge-desativado'"
+                                  th:text="${comunicado.ativo} ? 'Ativo' : 'Desativado'">Ativo</span>
+                        </td>
+                        <td>
+                            <!-- o form manda um POST pro /{id}/alternar -->
+                            <!-- o texto do botao muda conforme a situacao -->
+                            <form th:action="@{/modulos/comunicados/{id}/alternar(id=${comunicado.id})}" method="post">
+                                <button type="submit"
+                                        th:class="${comunicado.ativo} ? 'btn-contorno' : 'btn-primary'"
+                                        th:text="${comunicado.ativo} ? 'Desativar' : 'Ativar'">Desativar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

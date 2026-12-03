@@ -1,0 +1,80 @@
+<!-- dupla 7 - comunicados - Murilo e Sarah -->
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo comunicado - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/comunicados.css}">
+</head>
+<body>
+    <!-- menu do topo, igual nas tres paginas -->
+    <header id="main-header">
+        <div class="container header-inner">
+            <a th:href="@{/}" class="logo-text logo-link">🚀 DevStart Academy</a>
+            <nav class="header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/comunicados}" class="nav-active">Comunicados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container comunicados-main">
+        <h1>Novo comunicado</h1>
+        <p class="comunicados-subtitulo">Cadastre um aviso institucional da masterclass.</p>
+
+        <!-- th:object liga o form no objeto comunicado que o controller mandou -->
+        <!-- novalidate pra validacao ficar no servidor, senao o navegador barra antes -->
+        <form class="form-card"
+              th:action="@{/modulos/comunicados}"
+              th:object="${comunicado}"
+              method="post"
+              novalidate>
+
+            <!-- th:field preenche o name, o id e o valor do campo sozinho -->
+            <div class="form-group">
+                <label for="titulo">Título:</label>
+                <input type="text"
+                       th:field="*{titulo}"
+                       th:classappend="${#fields.hasErrors('titulo')} ? 'input-erro'"
+                       maxlength="150"
+                       placeholder="Ex.: Aula começa às 20h">
+                <!-- so aparece se o titulo tiver erro (ex: vazio) -->
+                <span class="field-error"
+                      th:if="${#fields.hasErrors('titulo')}"
+                      th:errors="*{titulo}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="mensagem">Mensagem:</label>
+                <textarea th:field="*{mensagem}"
+                          th:classappend="${#fields.hasErrors('mensagem')} ? 'input-erro'"
+                          rows="6"
+                          maxlength="2000"
+                          placeholder="Escreva o aviso para os inscritos"></textarea>
+                <span class="field-error"
+                      th:if="${#fields.hasErrors('mensagem')}"
+                      th:errors="*{mensagem}"></span>
+            </div>
+
+            <!-- esse checkbox e o campo ativo, desmarcado salva desativado -->
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="ativo" th:field="*{ativo}">
+                <label for="ativo">Publicar agora (aparece na lista pública assim que salvar)</label>
+            </div>
+
+            <div class="form-acoes">
+                <button type="submit" class="btn-primary">Salvar comunicado</button>
+                <a th:href="@{/modulos/comunicados}" class="btn-contorno">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
