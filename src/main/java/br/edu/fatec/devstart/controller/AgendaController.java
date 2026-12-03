@@ -37,28 +37,43 @@ public class AgendaController {
             repository.findAllByOrderByInicioAscIdAsc()
         );
 
-        return "modulos/agenda/lista";
+        model.addAttribute("mostrarFormulario", false);
+
+        return "agenda";
     }
 
     @GetMapping("/novo")
     public String novo(Model model) {
 
+        model.addAttribute("atividade", new AtividadeAgenda());
+
         model.addAttribute(
-            "atividade",
-            new AtividadeAgenda()
+            "atividades",
+            repository.findAllByOrderByInicioAscIdAsc()
         );
 
-        return "modulos/agenda/formulario";
+        model.addAttribute("mostrarFormulario", true);
+
+        return "agenda";
     }
 
     @PostMapping
     public String salvar(
             @Valid @ModelAttribute("atividade") AtividadeAgenda atividade,
             BindingResult resultado,
-            RedirectAttributes redirectAttributes) {
+            RedirectAttributes redirectAttributes,
+            Model model) {
 
         if (resultado.hasErrors()) {
-            return "modulos/agenda/formulario";
+
+            model.addAttribute(
+                "atividades",
+                repository.findAllByOrderByInicioAscIdAsc()
+            );
+
+            model.addAttribute("mostrarFormulario", true);
+
+            return "agenda";
         }
 
         repository.save(atividade);
