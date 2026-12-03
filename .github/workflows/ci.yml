@@ -1,0 +1,68 @@
+# Roda em todo Pull Request para a main e a cada merge na main.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Se a dupla mandar um commit novo, cancela a execução antiga do mesmo PR
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build e testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # Compila, sobe o contexto do Spring (aplicando todas as migrações do zero) e roda os testes
+      - name: Compilar e testar
+        run: ./mvnw -B verify
+
+  sonar:
+    name: SonarQube Cloud
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - name: Verificar token do SonarQube
+        id: token
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::warning::Secret SONAR_TOKEN não configurado; análise ignorada."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+        with:
+          fetch-depth: 0 # histórico completo para o Sonar identificar o código novo do PR
+
+      - uses: actions/setup-java@v4
+        if: steps.token.outputs.ok == 'true'
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Análise
+        if: steps.token.outputs.ok == 'true'
+        run: >
+          ./mvnw -B verify
+          org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
+          -Dsonar.qualitygate.wait=true

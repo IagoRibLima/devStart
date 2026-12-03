@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Cadastro - DevStart Academy</title>
+    <!-- Reaproveita o CSS global do sistema e aplica os estilos específicos do módulo -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/cadastros.css}">
+</head>
+<body>
+    <!-- Cabeçalho padrão com links de navegação -->
+    <header id="main-header">
+        <div class="container header-inner">
+            <a th:href="@{/}" class="logo-text logo-link">🚀 DevStart Academy</a>
+            <nav class="header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/cadastros}" class="nav-active">Edição cadastral</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container cadastro-main">
+        <!-- Título da página e identificador do participante -->
+        <div class="page-header">
+            <div>
+                <h1>Edição cadastral do participante</h1>
+                <p class="page-subtitle">
+                    Atualize nome, e-mail e telefone. Toda alteração é salva com registro de auditoria.
+                </p>
+            </div>
+            <span class="id-badge" th:text="'ID #' + ${inscricao.id}">ID #1</span>
+        </div>
+
+        <!-- Mensagens de retorno (sucesso, aviso sem mudanças ou erro de validação) -->
+        <div class="alert alert-success" role="status" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+        <div class="alert alert-info" role="status" th:if="${mensagemInfo}" th:text="${mensagemInfo}"></div>
+        <div class="alert alert-error" role="alert" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+        <div class="cadastro-grid">
+            <!-- Formulário de edição dos campos permitidos -->
+            <section class="card" aria-labelledby="titulo-formulario">
+                <h2 id="titulo-formulario">Dados editáveis</h2>
+                <p class="card-description">
+                    Altere os campos desejados e clique em salvar para atualizar o cadastro.
+                </p>
+
+                <form th:action="@{/modulos/cadastros/{id}/editar(id=${inscricao.id})}"
+                      th:object="${form}"
+                      method="post"
+                      novalidate>
+
+                    <div class="form-group">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text"
+                               id="nome"
+                               th:field="*{nome}"
+                               th:classappend="${#fields.hasErrors('nome')} ? 'input-error'"
+                               placeholder="Digite o nome completo"
+                               maxlength="150"
+                               required>
+                        <span class="field-error"
+                              th:if="${#fields.hasErrors('nome')}"
+                              th:errors="*{nome}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail Principal:</label>
+                        <input type="email"
+                               id="email"
+                               th:field="*{email}"
+                               th:classappend="${#fields.hasErrors('email')} ? 'input-error'"
+                               placeholder="participante@exemplo.com"
+                               maxlength="255"
+                               required>
+                        <span class="field-error"
+                              th:if="${#fields.hasErrors('email')}"
+                              th:errors="*{email}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone:</label>
+                        <input type="tel"
+                               id="telefone"
+                               th:field="*{telefone}"
+                               th:classappend="${#fields.hasErrors('telefone')} ? 'input-error'"
+                               placeholder="(12) 99999-9999"
+                               maxlength="20">
+                        <span class="field-hint">Opcional. Ex.: (12) 99999-9999</span>
+                        <span class="field-error"
+                              th:if="${#fields.hasErrors('telefone')}"
+                              th:errors="*{telefone}"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Salvar alterações</button>
+                        <a th:href="@{/modulos/cadastros}" class="btn-secondary">Voltar aos cadastros</a>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Card lateral exibindo os dados atualmente salvos no banco -->
+            <aside class="card" aria-labelledby="titulo-resumo-atual">
+                <h2 id="titulo-resumo-atual">Registro atual no banco</h2>
+                <p class="card-description">
+                    Informações atualmente gravadas para esta inscrição.
+                </p>
+
+                <dl class="meta-list">
+                    <div class="meta-item">
+                        <dt>ID da inscrição</dt>
+                        <dd th:text="${inscricao.id}">1</dd>
+                    </div>
+                    <div class="meta-item">
+                        <dt>Nome cadastrado</dt>
+                        <dd th:text="${inscricao.nome}">Maria Silva</dd>
+                    </div>
+                    <div class="meta-item">
+                        <dt>E-mail cadastrado</dt>
+                        <dd th:text="${inscricao.email}">maria@exemplo.com</dd>
+                    </div>
+                    <div class="meta-item">
+                        <dt>Telefone cadastrado</dt>
+                        <dd th:text="${#strings.isEmpty(inscricao.telefone) ? 'Não informado' : inscricao.telefone}">
+                            Não informado
+                        </dd>
+                    </div>
+                    <div class="meta-item">
+                        <dt>Nível em programação</dt>
+                        <dd th:text="${inscricao.nivel}">iniciante</dd>
+                    </div>
+                    <div class="meta-item">
+                        <dt>Aceita certificado</dt>
+                        <dd th:text="${inscricao.aceitaCertificado ? 'Sim' : 'Não'}">Sim</dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
+
+        <!-- Tabela com o histórico de auditoria (versão anterior, nova versão e resumo) -->
+        <section class="card" aria-labelledby="titulo-auditoria">
+            <div class="section-title-row">
+                <h2 id="titulo-auditoria">Histórico de auditoria</h2>
+                <span class="badge-count"
+                      th:text="${#lists.size(auditorias)} + (${#lists.size(auditorias)} == 1 ? ' alteração' : ' alterações')">
+                    0 alterações
+                </span>
+            </div>
+            <p class="card-description">
+                Cada edição registra a versão anterior dos dados e o resumo do que foi modificado.
+            </p>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(auditorias)}">
+                Nenhuma alteração registrada para este participante até o momento.
+            </div>
+
+            <div class="table-wrapper" th:unless="${#lists.isEmpty(auditorias)}">
+                <table class="auditoria-table">
+                    <thead>
+                        <tr>
+                            <th>Data / Hora</th>
+                            <th>Versão Anterior</th>
+                            <th>Versão Atualizada</th>
+                            <th>Resumo da Alteração</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="auditoria : ${auditorias}">
+                            <td th:text="${#temporals.format(auditoria.dataAlteracao, 'dd/MM/yyyy HH:mm:ss')}">
+                                01/12/2026 12:00:00
+                            </td>
+                            <td>
+                                <div class="versao-bloco">
+                                    <span><strong>Nome:</strong> <span th:text="${auditoria.nomeAnterior}"></span></span>
+                                    <span><strong>E-mail:</strong> <span th:text="${auditoria.emailAnterior}"></span></span>
+                                    <span><strong>Telefone:</strong> <span th:text="${#strings.isEmpty(auditoria.telefoneAnterior) ? 'Não informado' : auditoria.telefoneAnterior}"></span></span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="versao-bloco">
+                                    <span><strong>Nome:</strong> <span th:text="${auditoria.nomeNovo}"></span></span>
+                                    <span><strong>E-mail:</strong> <span th:text="${auditoria.emailNovo}"></span></span>
+                                    <span><strong>Telefone:</strong> <span th:text="${#strings.isEmpty(auditoria.telefoneNovo) ? 'Não informado' : auditoria.telefoneNovo}"></span></span>
+                                </div>
+                            </td>
+                            <td class="resumo-texto" th:text="${auditoria.resumoAlteracao}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+        <p>Módulo de Edição Cadastral com Auditoria.</p>
+    </footer>
+</body>
+</html>
