@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificados - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/certificados.css}">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container header-inner">
+            <a th:href="@{/}" class="logo-text logo-link">🚀 DevStart Academy</a>
+            <nav class="header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/certificados}" class="nav-active">Certificados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container certificados-main">
+        <h1>Emissão de certificados</h1>
+        <p>O certificado só é emitido para quem teve a participação confirmada, e uma única vez por inscrição.</p>
+
+        <div class="alert alert-erro" role="alert" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+        <p th:if="${#lists.isEmpty(inscricoes)}">Nenhuma inscrição cadastrada ainda.</p>
+
+        <div class="table-wrapper" th:unless="${#lists.isEmpty(inscricoes)}">
+            <table class="tabela-certificados">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Certificado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="inscricao : ${inscricoes}"
+                        th:with="certificadoId=${emitidos.get(inscricao.id)}">
+                        <td th:text="${inscricao.id}"></td>
+                        <td th:text="${inscricao.nome}"></td>
+                        <td th:text="${inscricao.email}"></td>
+                        <td>
+                            <a th:if="${certificadoId != null}"
+                               th:href="@{/modulos/certificados/{id}/imprimir(id=${certificadoId})}"
+                               class="btn-secundario">Imprimir</a>
+                            <form th:if="${certificadoId == null}"
+                                  th:action="@{/modulos/certificados/emitir/{id}(id=${inscricao.id})}"
+                                  method="post">
+                                <button type="submit" class="btn-primary">Emitir</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
