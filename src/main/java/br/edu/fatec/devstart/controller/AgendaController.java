@@ -39,7 +39,7 @@ public class AgendaController {
 
         model.addAttribute("mostrarFormulario", false);
 
-        return "agenda";
+        return "modulos/agenda/agenda";
     }
 
     @GetMapping("/novo")
@@ -54,7 +54,7 @@ public class AgendaController {
 
         model.addAttribute("mostrarFormulario", true);
 
-        return "agenda";
+        return "modulos/agenda/agenda";
     }
 
     @PostMapping
@@ -73,7 +73,7 @@ public class AgendaController {
 
             model.addAttribute("mostrarFormulario", true);
 
-            return "agenda";
+            return "modulos/agenda/agenda";
         }
 
         repository.save(atividade);
