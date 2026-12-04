@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de Satisfação - DevStart Academy</title>
+    <!-- CSS global do sistema + estilos próprios do módulo -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/avaliacoes.css}">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container av-header-inner">
+            <a th:href="@{/}" class="logo-text av-logo-link">🚀 DevStart Academy</a>
+            <nav class="av-header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/avaliacoes}" class="av-nav-active">Avaliações</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container av-main">
+        <div class="av-page-header">
+            <h1>Pesquisa de satisfação</h1>
+            <p class="av-subtitle">
+                Conte como foi sua experiência na masterclass. A nota vai de 1 (muito ruim)
+                a 5 (excelente) e o comentário é opcional.
+            </p>
+        </div>
+
+        <!-- Mensagens de retorno do POST (Post/Redirect/Get) -->
+        <div class="av-alert av-alert-success" role="status"
+             th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+        <div class="av-alert av-alert-error" role="alert"
+             th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+        <!-- Resumo: média com 1 casa decimal e total de avaliações -->
+        <section class="av-resumo" aria-label="Resumo das avaliações">
+            <div class="av-resumo-item">
+                <span class="av-resumo-numero" id="media-geral" th:text="${mediaGeralFormatada}">0,0</span>
+                <span class="av-resumo-rotulo">Média geral (de 1 a 5)</span>
+            </div>
+            <div class="av-resumo-item">
+                <span class="av-resumo-numero" id="total-avaliacoes" th:text="${totalAvaliacoes}">0</span>
+                <span class="av-resumo-rotulo">Avaliações recebidas</span>
+            </div>
+        </section>
+
+        <!-- Formulário de avaliação -->
+        <section class="av-card" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario">Enviar avaliação</h2>
+
+            <div class="av-empty" th:if="${#lists.isEmpty(inscricoes)}">
+                Ainda não há inscrições cadastradas. Cadastre-se primeiro em
+                <a th:href="@{/}">Nova inscrição</a> para poder avaliar.
+            </div>
+
+            <form th:action="@{/modulos/avaliacoes}" method="post" class="av-form">
+                <div class="form-group">
+                    <label for="inscricaoId">Inscrição</label>
+                    <select id="inscricaoId" name="inscricaoId" required
+                            th:disabled="${#lists.isEmpty(inscricoes)}">
+                        <option value="">Selecione a inscrição</option>
+                        <option th:each="inscricao : ${inscricoes}"
+                                th:value="${inscricao.id}"
+                                th:text="${inscricao.id} + ' – ' + ${inscricao.nome}">
+                            1 – Nome fictício
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="nota">Nota (1 a 5)</label>
+                    <select id="nota" name="nota" required
+                            th:disabled="${#lists.isEmpty(inscricoes)}">
+                        <option value="">Selecione a nota</option>
+                        <option th:each="valor : ${#numbers.sequence(1, 5)}"
+                                th:value="${valor}"
+                                th:text="${valor}">
+                            5
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="comentario">Comentário (opcional, até 500 caracteres)</label>
+                    <textarea id="comentario" name="comentario" rows="4" maxlength="500"
+                              placeholder="O que você achou da masterclass?"
+                              th:disabled="${#lists.isEmpty(inscricoes)}"></textarea>
+                </div>
+
+                <button type="submit" class="av-btn-enviar"
+                        th:disabled="${#lists.isEmpty(inscricoes)}"
+                        th:text="${#lists.isEmpty(inscricoes)} ? 'Envio desabilitado' : 'Enviar avaliação'">
+                    Enviar avaliação
+                </button>
+            </form>
+        </section>
+
+        <!-- Últimas avaliações: somente nome, nota e comentário -->
+        <section class="av-card" aria-labelledby="titulo-ultimas" th:if="${not #lists.isEmpty(ultimasAvaliacoes)}">
+            <h2 id="titulo-ultimas">Últimas avaliações</h2>
+            <div class="av-table-wrapper">
+                <table class="av-table" id="tabela-avaliacoes">
+                    <thead>
+                        <tr>
+                            <th>Inscrição</th>
+                            <th>Nota</th>
+                            <th>Comentário</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="avaliacao : ${ultimasAvaliacoes}">
+                            <td th:text="${avaliacao.inscricao.nome}">Nome fictício</td>
+                            <td><span class="av-nota" th:text="${avaliacao.nota} + '/5'">5/5</span></td>
+                            <td th:text="${avaliacao.comentario != null ? avaliacao.comentario : 'Sem comentário'}">
+                                Sem comentário
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+        <p>Módulo de Pesquisa de Satisfação.</p>
+    </footer>
+</body>
+</html>
