@@ -1,69 +1,68 @@
 <!DOCTYPE html>
 <html lang="pt-BR"
-      xmlns:th="http://www.thymeleaf.org">
+	  xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Inscrições - DevStart Academy</title>
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+	<meta charset="UTF-8">
+	<meta name="viewport"
+		  content="width=device-width, initial-scale=1.0">
+	<title>Inscrições - DevStart Academy</title>
+	<link rel="stylesheet"
+		  th:href="@{/css/style.css}">
 </head>
 
 <body>
-    <header id="main-header">
-        <div class="container">
+<header id="main-header">
+	<div class="container">
             <span class="logo-text">
                 🚀 DevStart Academy
             </span>
-        </div>
-    </header>
+	</div>
+</header>
 
-    <main class="container" style="padding-top: 40px;">
-        <h1>Inscrições realizadas</h1>
-        <p th:if="${mensagem}"
-           th:text="${mensagem}"
-           style="color: green;">
-        </p>
-        <p th:if="${#lists.isEmpty(inscricoes)}">
-            Nenhuma inscrição foi realizada.
-        </p>
-        <div style="overflow-x: auto;">
-            <table th:unless="${#lists.isEmpty(inscricoes)}"
-                   border="1"
-                   cellpadding="10"
-                   style="width: 100%; border-collapse: collapse;">
-                <thead>
-					<tr>
-						<th>ID</th>
-						<th>Nome</th>
-						<th>E-mail</th>
-						<th>Telefone</th>
-						<th>Nível</th>
-						<th>Certificado</th>
-					</tr>
-				</thead>
+<main class="container" style="padding-top: 40px;">
+	<h1>Inscrições realizadas</h1>
+	<p th:if="${mensagem}"
+	   th:text="${mensagem}"
+	   style="color: green;">
+	</p>
+	<p th:if="${#lists.isEmpty(inscricoes)}">
+		Nenhuma inscrição foi realizada.
+	</p>
+	<div style="overflow-x: auto;">
+		<table th:unless="${#lists.isEmpty(inscricoes)}"
+			   border="1"
+			   cellpadding="10"
+			   style="width: 100%; border-collapse: collapse;">
+			<thead>
+			<tr>
+				<th>ID</th>
+				<th>Nome</th>
+				<th>E-mail</th>
+				<th>Telefone</th>
+				<th>Nível</th>
+				<th>Certificado</th>
+			</tr>
+			</thead>
 
-
-				<tbody>
-					<tr th:each="inscricao : ${inscricoes}">
-						<td th:text="${inscricao.id}"></td>
-						<td th:text="${inscricao.nome}"></td>
-						<td th:text="${inscricao.email}"></td>
-						<td th:text="${#strings.isEmpty(inscricao.telefone) ? 'Não informado' : inscricao.telefone}">
-						</td>
-						<td th:text="${inscricao.nivel}"></td>
-						<td th:text="${inscricao.aceitaCertificado ? 'Sim' : 'Não'}">
-						</td>
-					</tr>
-				</tbody>
-            </table>
-        </div>
-        <p style="margin-top: 25px;">
-            <a th:href="@{/}">
-                Realizar nova inscrição
-            </a>
-        </p>
-    </main>
+			<tbody>
+			<tr th:each="inscricao : ${inscricoes}">
+				<td th:text="${inscricao.id}"></td>
+				<td th:text="${inscricao.nome}"></td>
+				<td th:text="${inscricao.email}"></td>
+				<td th:text="${#strings.isEmpty(inscricao.telefone) ? 'Não informado' : inscricao.telefone}">
+				</td>
+				<td th:text="${inscricao.nivel}"></td>
+				<td th:text="${inscricao.aceitaCertificado ? 'Sim' : 'Não'}">
+				</td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<p style="margin-top: 25px;">
+		<a th:href="@{/}">
+			Realizar nova inscrição
+		</a>
+	</p>
+</main>
 </body>
 </html>
