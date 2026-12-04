@@ -8,8 +8,11 @@ import jakarta.validation.constraints.Size;
 // classe so pro formulario de novo comunicado (DTO)
 // o form preenche essa classe e nao a entidade direto,
 // assim ninguem consegue mandar um id ou uma data pelo formulario
+// as regras de validacao ficam aqui
 public class ComunicadoForm {
 
+	// @NotBlank nao deixa salvar titulo vazio nem so com espaco
+	// a message e o texto que aparece em vermelho no formulario
 	@NotBlank(message = "Informe o título do comunicado")
 	@Size(max = 150, message = "O título deve ter no máximo 150 caracteres")
 	private String titulo;
@@ -21,12 +24,12 @@ public class ComunicadoForm {
 	// checkbox "publicar agora", ja vem marcado
 	private boolean ativo = true;
 
-	public String getTitulo() {
-		return titulo;
+	public boolean isAtivo() {
+		return ativo;
 	}
 
-	public void setTitulo(String titulo) {
-		this.titulo = titulo;
+	public void setAtivo(boolean ativo) {
+		this.ativo = ativo;
 	}
 
 	public String getMensagem() {
@@ -37,11 +40,11 @@ public class ComunicadoForm {
 		this.mensagem = mensagem;
 	}
 
-	public boolean isAtivo() {
-		return ativo;
+	public String getTitulo() {
+		return titulo;
 	}
 
-	public void setAtivo(boolean ativo) {
-		this.ativo = ativo;
+	public void setTitulo(String titulo) {
+		this.titulo = titulo;
 	}
 }

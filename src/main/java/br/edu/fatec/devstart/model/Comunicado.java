@@ -11,8 +11,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 
 // essa classe representa a tabela comunicado que a gente criou na V9
 // cada objeto Comunicado e uma linha da tabela
@@ -25,20 +23,16 @@ public class Comunicado {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	// @NotBlank nao deixa salvar titulo vazio nem so com espaco
-	// a message e o texto que aparece em vermelho no formulario
-	@NotBlank(message = "Informe o título do comunicado")
-	@Size(max = 150, message = "O título deve ter no máximo 150 caracteres")
+	// a validacao (titulo vazio etc.) fica no ComunicadoForm
+	// aqui o nullable = false so repete o NOT NULL da V9
 	@Column(name = "titulo", nullable = false, length = 150)
 	private String titulo;
 
-	@NotBlank(message = "Escreva a mensagem do comunicado")
-	@Size(max = 2000, message = "A mensagem deve ter no máximo 2000 caracteres")
 	@Column(name = "mensagem", nullable = false, length = 2000)
 	private String mensagem;
 
 	// true = aparece na lista publica, false = desativado
-	// comeca true pro checkbox "publicar agora" ja vir marcado
+	// comeca true: comunicado novo ja sai publicado
 	@Column(name = "ativo", nullable = false)
 	private boolean ativo = true;
 
@@ -61,7 +55,7 @@ public class Comunicado {
 	}
 
 	// getters e setters
-	// o spring usa os set pra preencher com o que veio do formulario
+	// o controller usa os set pra passar os dados do ComunicadoForm
 	// e o thymeleaf usa os get pra mostrar na tela
 
 	public Long getId() {
