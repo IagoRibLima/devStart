@@ -18,6 +18,15 @@ import br.edu.fatec.devstart.repository.InscricaoRepository;
 @Controller
 public class PesquisaController {
 
+	static final int TAMANHO_MAXIMO_TERMO = 150;
+	static final String MENSAGEM_TERMO_VAZIO = "Informe um nome ou e-mail para pesquisar.";
+	static final String MENSAGEM_TERMO_LONGO = "O termo de pesquisa deve ter no máximo "
+			+ TAMANHO_MAXIMO_TERMO + " caracteres.";
+
+	private static final String VIEW_PESQUISA = "modulos/pesquisa";
+	private static final String REDIRECT_PESQUISA = "redirect:/" + VIEW_PESQUISA;
+	private static final String ATRIBUTO_MENSAGEM_ERRO = "mensagemErro";
+
 	private final InscricaoRepository inscricaoRepository;
 	private final HistoricoPesquisaRepository historicoPesquisaRepository;
 
@@ -31,7 +40,7 @@ public class PesquisaController {
 	public String formularioPesquisa(Model model) {
 		model.addAttribute("historico",
 				historicoPesquisaRepository.findAllByOrderByDataHoraDesc(PageRequest.of(0, 10)));
-		return "modulos/pesquisa";
+		return VIEW_PESQUISA;
 	}
 
 	@GetMapping("/modulos/pesquisa/resultados")
@@ -43,8 +52,13 @@ public class PesquisaController {
 		String termoTratado = termo == null ? "" : termo.trim();
 
 		if (termoTratado.isEmpty()) {
-			redirectAttributes.addFlashAttribute("mensagemErro", "Informe um nome ou e-mail para pesquisar.");
-			return "redirect:/modulos/pesquisa";
+			redirectAttributes.addFlashAttribute(ATRIBUTO_MENSAGEM_ERRO, MENSAGEM_TERMO_VAZIO);
+			return REDIRECT_PESQUISA;
+		}
+
+		if (termoTratado.length() > TAMANHO_MAXIMO_TERMO) {
+			redirectAttributes.addFlashAttribute(ATRIBUTO_MENSAGEM_ERRO, MENSAGEM_TERMO_LONGO);
+			return REDIRECT_PESQUISA;
 		}
 
 		List<Inscricao> resultados = inscricaoRepository
