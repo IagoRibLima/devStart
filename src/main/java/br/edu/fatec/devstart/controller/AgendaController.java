@@ -3,11 +3,10 @@ package br.edu.fatec.devstart.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import br.edu.fatec.devstart.model.AtividadeAgenda;
+import br.edu.fatec.devstart.model.AtividadeAgendaForm;
 import br.edu.fatec.devstart.repository.AtividadeAgendaRepository;
 
 import jakarta.validation.Valid;
@@ -20,13 +19,6 @@ public class AgendaController {
 
     public AgendaController(AtividadeAgendaRepository repository) {
         this.repository = repository;
-    }
-
-    @InitBinder("atividade")
-    public void configurarCampos(WebDataBinder binder) {
-        binder.setAllowedFields(
-            "titulo", "inicio", "duracaoMinutos", "responsavel"
-        );
     }
 
     @GetMapping
@@ -45,7 +37,7 @@ public class AgendaController {
     @GetMapping("/novo")
     public String novo(Model model) {
 
-        model.addAttribute("atividade", new AtividadeAgenda());
+        model.addAttribute("atividade", new AtividadeAgendaForm());
 
         model.addAttribute(
             "atividades",
@@ -59,7 +51,7 @@ public class AgendaController {
 
     @PostMapping
     public String salvar(
-            @Valid @ModelAttribute("atividade") AtividadeAgenda atividade,
+            @Valid @ModelAttribute("atividade") AtividadeAgendaForm atividade,
             BindingResult resultado,
             RedirectAttributes redirectAttributes,
             Model model) {
@@ -76,7 +68,7 @@ public class AgendaController {
             return "modulos/agenda/agenda";
         }
 
-        repository.save(atividade);
+        repository.save(atividade.paraEntidade());
 
         redirectAttributes.addFlashAttribute(
             "mensagem",
