@@ -20,6 +20,7 @@ Colunas:
 
 - `src/main/resources/db/migration/V9__criar_tabela_comunicado.sql`
 - `src/main/java/br/edu/fatec/devstart/model/Comunicado.java`
+- `src/main/java/br/edu/fatec/devstart/model/ComunicadoForm.java`
 - `src/main/java/br/edu/fatec/devstart/repository/ComunicadoRepository.java`
 - `src/main/java/br/edu/fatec/devstart/controller/ComunicadoController.java`
 - `src/main/resources/templates/modulos/comunicados/lista.html`
@@ -48,12 +49,6 @@ Como o desativado não pode aparecer na lista pública, precisava de outra tela 
 
 ## Decisões
 
-- A validação fica na própria classe `Comunicado` (`@NotBlank` e `@Size`), do mesmo jeito que na `Inscricao`.
+- O formulário usa a classe `ComunicadoForm` (DTO), que tem a validação (`@NotBlank` e `@Size`). O controller passa os dados dela pra entidade `Comunicado` na hora de salvar, assim ninguém consegue mandar um id ou outro campo pelo formulário (foi um apontamento de segurança do SonarCloud).
 - O formulário tem `novalidate`, pra validação acontecer no servidor. Assim dá pra mostrar o erro de título vazio na apresentação.
-- O checkbox "Publicar agora" é o campo `ativo`. Se desmarcar, o comunicado é salvo desativado.
-- Pra mudar a ordem da lista (mais antigo primeiro) é só trocar `Desc` por `Asc` no `ComunicadoRepository`.
-- Não tem envio de e-mail, a ficha não pede.
-
-## Ordem das migrações
-
-A V12 da Dupla 10 entrou na main antes da nossa V9. Em banco novo não tem problema, o Flyway roda a 9 e depois a 12. Mas se o banco já tiver rodado a V12, o Flyway não aceita a V9 e dá erro ("Detected resolved migration not applied to database: 9"). Pra resolver, é só apagar a pasta `data/` que o banco é criado de novo.
+- O checkbox "Publicar agora" é o campo

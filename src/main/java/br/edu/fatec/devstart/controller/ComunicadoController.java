@@ -17,6 +17,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import br.edu.fatec.devstart.model.Comunicado;
+import br.edu.fatec.devstart.model.ComunicadoForm;
 import br.edu.fatec.devstart.repository.ComunicadoRepository;
 import jakarta.validation.Valid;
 
@@ -59,20 +60,20 @@ public class ComunicadoController {
 	}
 
 	// GET /modulos/comunicados/novo
-	// manda um comunicado vazio pro formulario preencher
+	// manda um form vazio pro formulario preencher
 	@GetMapping("/novo")
 	public String novo(Model model) {
-		model.addAttribute("comunicado", new Comunicado());
+		model.addAttribute("comunicado", new ComunicadoForm());
 		return VIEW_NOVO;
 	}
 
 	// POST /modulos/comunicados
 	// recebe o que foi digitado no formulario
-	// o @Valid confere as regras do Comunicado (@NotBlank, @Size)
+	// o @Valid confere as regras do ComunicadoForm (@NotBlank, @Size)
 	// e o resultado da conferencia fica no BindingResult
 	@PostMapping
 	public String salvar(
-			@Valid @ModelAttribute("comunicado") Comunicado comunicado,
+			@Valid @ModelAttribute("comunicado") ComunicadoForm form,
 			BindingResult resultado,
 			RedirectAttributes redirectAttributes) {
 
@@ -82,8 +83,12 @@ public class ComunicadoController {
 			return VIEW_NOVO;
 		}
 
-		// zera o id pra sempre criar um novo e nunca alterar um que ja existe
-		comunicado.setId(null);
+		// passa os dados do form pra entidade e salva
+		// como e sempre um objeto novo, nunca altera um comunicado que ja existe
+		Comunicado comunicado = new Comunicado();
+		comunicado.setTitulo(form.getTitulo());
+		comunicado.setMensagem(form.getMensagem());
+		comunicado.setAtivo(form.isAtivo());
 		comunicadoRepository.save(comunicado);
 
 		// marcou "publicar agora": vai pra lista publica, onde ele ja aparece
