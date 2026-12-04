@@ -1,7 +1,7 @@
 # Como contribuir
 
-São 11 duplas trabalhando no mesmo repositório. Estas regras existem para evitar conflitos e para que
-os PRs sejam aprovados rápido. **Leia antes de começar.**
+São 12 equipes trabalhando no mesmo repositório (as duplas 01 a 11 e a equipe 12, individual). Estas regras
+existem para evitar conflitos e para que os PRs sejam aprovados rápido. **Leia antes de começar.**
 
 ## Resumo
 
@@ -25,8 +25,10 @@ os PRs sejam aprovados rápido. **Leia antes de começar.**
 | 09 | Lista de interesses | `feature/09-lista-de-interesses` | `V11__` | `GET /modulos/interesses` · `POST /modulos/interesses` |
 | 10 | Painel de indicadores | `feature/10-painel-de-indicadores` | `V12__` | `GET /modulos/indicadores` · `POST /modulos/indicadores/salvar` |
 | 11 | Relatório CSV de inscrições | `feature/11-relatorio-csv-de-inscricoes` | `V13__` | `GET /modulos/relatorios` · `GET /modulos/relatorios/csv` |
+| 12 | Registro de dúvidas (individual) | `feature/12-registro-de-duvidas` | `V14__` | `GET /modulos/duvidas` · `GET /modulos/duvidas/nova` · `POST /modulos/duvidas` · `POST /modulos/duvidas/{id}/responder` |
 
-As rotas devem seguir **exatamente** o contrato acima.
+As rotas devem seguir **exatamente** o contrato acima. A equipe 12 tem um único integrante; onde este guia diz
+"dupla", vale também para ela.
 
 ## Organização dos arquivos
 
@@ -55,7 +57,7 @@ pontuais, combinadas antes com as outras duplas:
 - `application.properties`, `pom.xml`
 - `V1__` e `V2__`, e qualquer migração que já esteja na `main`
 
-Mudanças na tabela `inscricao` afetam várias duplas (02, 04, 05, 06, 08, 09, 10 e 11). Combinem no grupo antes.
+Mudanças na tabela `inscricao` afetam várias duplas (02, 04, 05, 06, 08, 09, 10, 11 e 12). Combinem no grupo antes.
 
 ## Primeira vez
 
@@ -106,8 +108,12 @@ e rode de novo.
 4. Aguarde a revisão. Responda os comentários e faça as correções na mesma branch (o PR atualiza sozinho).
 5. O merge é feito pelo responsável pela integração, com squash (1 commit por PR).
 
-As migrações serão mergeadas **na ordem V3 → V13**, porque o Flyway não aceita uma versão menor chegando
+As migrações serão mergeadas **na ordem V3 → V14**, porque o Flyway não aceita uma versão menor chegando
 depois de uma maior. Por isso, abram cedo um PR só com a migração.
+
+> A `V8__` (dupla 06) ainda não entrou, e a `main` já tem até a `V14__`. Quando ela for mergeada, quem tiver um
+> banco local antigo verá o erro do Flyway `Detected resolved migration not applied to database`: pare a
+> aplicação, apague a pasta `data/` e rode de novo.
 
 ## Entregas obrigatórias da dupla (enunciado)
 
