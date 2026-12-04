@@ -57,7 +57,7 @@ No H2 Console, use:
 | 03 | Agenda da masterclass | `/modulos/agenda` | Cadastra e lista as atividades em ordem de início | V5 | Na `main` |
 | 04 | Controle de presença | `/modulos/presencas` | Marca a presença dos inscritos e mostra presentes e ausentes | V6 | Na `main` |
 | 05 | Emissão de certificado | `/modulos/certificados` | Emite um certificado por inscrição e gera a versão para impressão | V7 | Na `main` |
-| 06 | Pesquisa de satisfação | `/modulos/avaliacoes` | Coleta avaliações dos participantes | V8 | **Pendente** |
+| 06 | Pesquisa de satisfação | `/modulos/avaliacoes` | Registra uma avaliação (nota de 1 a 5) por inscrição e mostra a média geral | V8 | Na `main` |
 | 07 | Central de comunicados | `/modulos/comunicados` | Publica e lista avisos gerais da masterclass | V9 | Na `main` |
 | 08 | Solicitações de suporte | `/modulos/suporte` | Registra pedidos de suporte e permite marcá-los como resolvidos | V10 | Na `main` |
 | 09 | Lista de interesses | `/modulos/interesses` | Escolhe uma trilha por inscrição e mostra o total por trilha | V11 | Na `main` |
@@ -71,7 +71,7 @@ Todas as rotas de cada equipe estão no [CONTRIBUTING.md](CONTRIBUTING.md). A do
 ### Migrações
 
 `V1` e `V2` são da base construída em sala; `V3` a `V14` são das equipes (uma por equipe, na ordem da tabela).
-A `V8` está reservada para a dupla 06 e **ainda não existe** na `main`.
+Todas já estão na `main`.
 
 ## Rodar os testes
 
@@ -93,7 +93,7 @@ equipe e o passo a passo para abrir um Pull Request.
 - Se a aplicação não subir com um erro do Flyway dizendo que uma migração não bate com o histórico
   (por exemplo, depois de alguém editar uma migração já aplicada), apague a pasta `data/` com a aplicação
   parada e rode de novo. O banco será recriado do zero.
-- Como a `V8` (dupla 06) vai chegar depois da `V14`, quem já tiver um banco local verá o erro do Flyway
-  `Detected resolved migration not applied to database` quando ela entrar. A solução é a mesma: apague a pasta
-  `data/` com a aplicação parada e rode de novo.
+- Algumas migrações (como a `V3` e a `V8`) entraram na `main` depois da `V14`. Quem tiver um banco local criado
+  antes disso verá o erro do Flyway `Detected resolved migration not applied to database`. A solução é a mesma:
+  apague a pasta `data/` com a aplicação parada e rode de novo.
 - Migrações já mergeadas na `main` **nunca** devem ser editadas. Correções vão em uma nova migração.

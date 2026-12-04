@@ -111,9 +111,9 @@ e rode de novo.
 As migrações serão mergeadas **na ordem V3 → V14**, porque o Flyway não aceita uma versão menor chegando
 depois de uma maior. Por isso, abram cedo um PR só com a migração.
 
-> A `V8__` (dupla 06) ainda não entrou, e a `main` já tem até a `V14__`. Quando ela for mergeada, quem tiver um
-> banco local antigo verá o erro do Flyway `Detected resolved migration not applied to database`: pare a
-> aplicação, apague a pasta `data/` e rode de novo.
+> A `V3__` (dupla 01) e a `V8__` (dupla 06) entraram depois da `V14__`. Quem tiver um banco local criado antes
+> disso verá o erro do Flyway `Detected resolved migration not applied to database`: pare a aplicação, apague a
+> pasta `data/` e rode de novo.
 
 ## Entregas obrigatórias da dupla (enunciado)
 
