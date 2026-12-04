@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Banco H2 local (recriado pelo Flyway) ###
+data/
+*.mv.db
+*.trace.db
