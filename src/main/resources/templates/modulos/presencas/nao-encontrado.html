@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrição não encontrada - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/presencas.css}">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container pres-header-inner">
+            <a th:href="@{/}" class="logo-text pres-logo-link">🚀 DevStart Academy</a>
+            <nav class="pres-header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/presencas}">Presenças</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mensagem amigável para ID inexistente (404) ou inválido (400) -->
+    <main class="container pres-main">
+        <section class="pres-card pres-erro-card" role="alert">
+            <span class="pres-erro-badge">Registro indisponível</span>
+            <h1 th:text="${tituloErro ?: 'Inscrição não encontrada'}">Inscrição não encontrada</h1>
+            <p th:text="${mensagemErro ?: 'Não foi possível localizar a inscrição informada. Nenhuma presença foi registrada.'}">
+                Não foi possível localizar a inscrição informada.
+            </p>
+            <div class="pres-erro-acoes">
+                <a th:href="@{/modulos/presencas}" class="pres-btn-primario">Voltar ao controle de presença</a>
+                <a th:href="@{/inscricoes}" class="pres-btn-secundario">Ver lista de inscrições</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
