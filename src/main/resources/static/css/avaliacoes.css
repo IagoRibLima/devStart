@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Pesquisa de satisfação (Dupla 06) — estilos próprios e pequenos.
+   Reaproveita as variáveis de cor definidas em style.css.
+   ========================================================================== */
+.av-header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.av-logo-link {
+    text-decoration: none;
+}
+
+.av-header-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.av-header-nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.av-header-nav a:hover,
+.av-header-nav a.av-nav-active {
+    color: var(--primary-color);
+}
+
+.av-main {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.av-page-header {
+    margin-bottom: 24px;
+}
+
+.av-page-header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.av-subtitle {
+    color: var(--text-light);
+    max-width: 760px;
+}
+
+.av-alert {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.av-alert-success {
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.av-alert-error {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.av-resumo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.av-resumo-item {
+    flex: 1 1 220px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.av-resumo-numero {
+    display: block;
+    font-size: 2.25rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.av-resumo-rotulo {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.av-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.av-card h2 {
+    font-size: 1.35rem;
+    margin-bottom: 18px;
+}
+
+.av-empty {
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+}
+
+.av-empty a {
+    color: #92400e;
+    font-weight: bold;
+}
+
+.av-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: var(--font-stack);
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.av-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.av-btn-enviar {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 13px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.av-btn-enviar:hover:enabled {
+    background-color: var(--primary-hover);
+}
+
+.av-btn-enviar:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.av-table-wrapper {
+    overflow-x: auto;
+}
+
+.av-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.av-table th,
+.av-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.av-table th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-light);
+}
+
+.av-nota {
+    display: inline-block;
+    background-color: #eef2ff;
+    color: var(--primary-color);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .av-form {
+        max-width: 560px;
+    }
+}
