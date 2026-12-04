@@ -56,7 +56,7 @@ class AgendaControllerTests {
                 .param("duracaoMinutos", "0")
                 .param("responsavel", "Equipe A"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("agenda"))
+                .andExpect(view().name("modulo/agenda/agenda"))
                 .andExpect(model().attributeHasFieldErrors(
                         "atividade", "duracaoMinutos"));
 
@@ -72,7 +72,7 @@ class AgendaControllerTests {
                 .param("duracaoMinutos", "30")
                 .param("responsavel", "Equipe A"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("agenda"))
+                .andExpect(view().name("modulo/agenda/agenda"))
                 .andExpect(model().attributeHasFieldErrors(
                         "atividade", "titulo"));
 
@@ -84,7 +84,7 @@ class AgendaControllerTests {
 
         mvc.perform(get("/modulos/agenda"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("agenda"))
+                .andExpect(view().name("modulo/agenda/agenda"))
                 .andExpect(model().attributeExists("atividades"))
                 .andExpect(model().attribute(
                         "mostrarFormulario", false));
@@ -95,7 +95,7 @@ class AgendaControllerTests {
 
         mvc.perform(get("/modulos/agenda/novo"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("agenda"))
+                .andExpect(view().name("modulo/agenda/agenda"))
                 .andExpect(model().attributeExists("atividade"))
                 .andExpect(model().attribute(
                         "mostrarFormulario", true));
