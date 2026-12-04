@@ -45,7 +45,6 @@ class ModulosControllerTest {
 				.andExpect(view().name("modulos/index"))
 				.andExpect(model().attribute("modulos", ModulosController.MODULOS))
 				.andExpect(content().string(containsString("Módulos")))
-				.andExpect(content().string(containsString("Em desenvolvimento")))
 				.andExpect(content().string(containsString("href=\"/\"")));
 	}
 

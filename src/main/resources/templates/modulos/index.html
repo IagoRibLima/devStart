@@ -31,7 +31,6 @@
         <li class="modulos-card" th:each="modulo : ${modulos}">
             <a th:href="@{${modulo.rota}}" class="modulos-card-link">
                 <span class="modulos-numero" th:text="${modulo.numero}">01</span>
-                <span class="modulos-badge" th:unless="${modulo.disponivel}">Em desenvolvimento</span>
                 <h2 th:text="${modulo.nome}">Nome do módulo</h2>
                 <p th:text="${modulo.descricao}">Descrição do módulo.</p>
                 <span class="modulos-acessar">Acessar &rarr;</span>

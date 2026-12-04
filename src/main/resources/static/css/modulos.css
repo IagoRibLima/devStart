@@ -99,16 +99,6 @@
     color: var(--primary-color);
 }
 
-.modulos-badge {
-    align-self: flex-start;
-    background-color: #fef3c7;
-    color: #92400e;
-    padding: 2px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
 .modulos-acessar {
     font-weight: 600;
     color: var(--primary-color);
