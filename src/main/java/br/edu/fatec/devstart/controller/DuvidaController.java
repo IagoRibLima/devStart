@@ -25,19 +25,19 @@ public class DuvidaController {
 		this.duvidaRepository = duvidaRepository;
 	}
 
-	@GetMapping("/duvidas")
+	@GetMapping("/modulos/duvidas")
 	public String listarDuvidas(Model model) {
 		List<Duvida> duvidas = duvidaRepository.findAll();
 		model.addAttribute("duvidas", duvidas);
 		return "modulos/duvidas/duvida";
 	}
 
-	@GetMapping("/duvidas/nova")
+	@GetMapping("/modulos/duvidas/nova")
 	public String novaDuvida() {
 		return "modulos/duvidas/nova-duvida";
 	}
 
-	@PostMapping("/duvidas")
+	@PostMapping("/modulos/duvidas")
 	public String criarDuvida(@RequestParam String email,
 			@RequestParam String texto,
 			Model model,
@@ -69,10 +69,10 @@ public class DuvidaController {
 
 		duvidaRepository.save(new Duvida(texto.trim(), participante));
 		ra.addFlashAttribute("mensagem", "Dúvida registrada com sucesso.");
-		return "redirect:/duvidas";
+		return "redirect:/modulos/duvidas";
 	}
 
-	@PostMapping("/duvidas/{id}/responder")
+	@PostMapping("/modulos/duvidas/{id}/responder")
 	public String responderDuvida(@PathVariable Long id, RedirectAttributes ra) {
 
 		Duvida duvida = duvidaRepository.findById(id).orElse(null);
@@ -87,6 +87,6 @@ public class DuvidaController {
 			ra.addFlashAttribute("mensagem", "Dúvida marcada como respondida.");
 		}
 
-		return "redirect:/duvidas";
+		return "redirect:/modulos/duvidas";
 	}
 }

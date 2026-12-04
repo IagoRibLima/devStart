@@ -15,7 +15,7 @@
         <nav class="duvidas-nav" aria-label="Navegação principal">
             <a th:href="@{/}">Nova inscrição</a>
             <a th:href="@{/inscricoes}">Inscrições</a>
-            <a th:href="@{/duvidas}" class="nav-active">Dúvidas</a>
+            <a th:href="@{/modulos/duvidas}" class="nav-active">Dúvidas</a>
         </nav>
     </div>
 </header>
@@ -31,7 +31,7 @@
          th:if="${erro}" th:text="${erro}"></div>
 
     <section class="duvidas-card duvidas-card-estreito">
-        <form th:action="@{/duvidas}" method="post" data-envio-unico>
+        <form th:action="@{/modulos/duvidas}" method="post" data-envio-unico>
 
             <div class="form-group">
                 <label for="email">E-mail do participante</label>
@@ -49,7 +49,7 @@
 
             <div class="duvidas-acoes">
                 <button type="submit" class="btn-duvidas">Enviar dúvida</button>
-                <a th:href="@{/duvidas}" class="btn-duvidas btn-duvidas-secundario">Voltar</a>
+                <a th:href="@{/modulos/duvidas}" class="btn-duvidas btn-duvidas-secundario">Voltar</a>
             </div>
         </form>
     </section>

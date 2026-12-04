@@ -38,10 +38,10 @@ precisam alterar seus módulos.
 
 | Método | Rota | O que faz |
 |---|---|---|
-| GET | `/duvidas` | Lista as dúvidas |
-| GET | `/duvidas/nova` | Abre o formulário |
-| POST | `/duvidas` | Registra a dúvida |
-| POST | `/duvidas/{id}/responder` | Marca a dúvida como respondida |
+| GET | `/modulos/duvidas` | Lista as dúvidas |
+| GET | `/modulos/duvidas/nova` | Abre o formulário |
+| POST | `/modulos/duvidas` | Registra a dúvida |
+| POST | `/modulos/duvidas/{id}/responder` | Marca a dúvida como respondida |
 
 ## 4. Decisões de projeto
 
@@ -51,7 +51,7 @@ precisam alterar seus módulos.
   antiga.
 - **Consulta no próprio repositório do módulo.** A busca por e-mail foi implementada em `DuvidaRepository` (consulta
   JPQL sobre `Inscricao`), para não alterar o `InscricaoRepository`, que é arquivo compartilhado.
-- **Respostas por redirecionamento.** Após registrar ou responder, o sistema redireciona para `/duvidas` com mensagem
+- **Respostas por redirecionamento.** Após registrar ou responder, o sistema redireciona para `/modulos/duvidas` com mensagem
   (flash), evitando reenvio do formulário ao atualizar a página.
 
 ## 5. Regras de validação e tratamento de erros
@@ -83,7 +83,7 @@ O módulo apenas **lê** a tabela `inscricao` para localizar o participante.
 2. Copiar os arquivos da tabela da seção 2 para as mesmas pastas do projeto coletivo.
 3. Conferir que a migração se chama `V14__criar_tabela_duvidas.sql` (V maiúsculo).
 4. Rodar `./mvnw test` e depois `./mvnw spring-boot:run`.
-5. Acessar `http://localhost:8080/duvidas` e executar o roteiro do `TESTES.md`.
+5. Acessar `http://localhost:8080/modulos/duvidas` e executar o roteiro do `TESTES.md`.
 
 Observação sobre o Flyway: a `V14` só deve ser aplicada depois das migrações `V3` a `V13`. Se o banco coletivo ainda não
 as tiver, o Flyway pode reclamar de ordem. Nesse caso, parar a aplicação e apagar a pasta `data/` para recriar o banco

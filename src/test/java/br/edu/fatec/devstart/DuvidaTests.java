@@ -80,7 +80,7 @@ class DuvidaTests {
 	// O formulário abre sem erro
 	@Test
 	void deveAbrirFormularioDeNovaDuvida() throws Exception {
-		mockMvc.perform(get("/duvidas/nova"))
+		mockMvc.perform(get("/modulos/duvidas/nova"))
 				.andExpect(status().isOk())
 				.andExpect(view().name("modulos/duvidas/nova-duvida"));
 	}
@@ -90,11 +90,11 @@ class DuvidaTests {
 	void deveRegistrarDuvidaDeParticipanteExistenteEExibirNaListagem() throws Exception {
 		Inscricao participante = criarInscricaoFicticia();
 
-		mockMvc.perform(post("/duvidas")
+		mockMvc.perform(post("/modulos/duvidas")
 				.param("email", EMAIL)
 				.param("texto", TEXTO))
 				.andExpect(status().is3xxRedirection())
-				.andExpect(redirectedUrl("/duvidas"))
+				.andExpect(redirectedUrl("/modulos/duvidas"))
 				.andExpect(flash().attributeExists("mensagem"));
 
 		List<Duvida> duvidas = duvidaRepository.findAll();
@@ -103,7 +103,7 @@ class DuvidaTests {
 		assertFalse(duvidas.get(0).isRespondida());
 		assertEquals(participante.getId(), duvidas.get(0).getParticipante().getId());
 
-		mockMvc.perform(get("/duvidas"))
+		mockMvc.perform(get("/modulos/duvidas"))
 				.andExpect(status().isOk())
 				.andExpect(view().name("modulos/duvidas/duvida"))
 				.andExpect(content().string(containsString("Lucas Almeida")))
@@ -116,11 +116,11 @@ class DuvidaTests {
 	void deveEncontrarParticipanteIgnorandoMaiusculasEEspacos() throws Exception {
 		criarInscricaoFicticia();
 
-		mockMvc.perform(post("/duvidas")
+		mockMvc.perform(post("/modulos/duvidas")
 				.param("email", "  LUCAS.Almeida@Exemplo.COM  ")
 				.param("texto", TEXTO))
 				.andExpect(status().is3xxRedirection())
-				.andExpect(redirectedUrl("/duvidas"));
+				.andExpect(redirectedUrl("/modulos/duvidas"));
 
 		assertEquals(1, duvidaRepository.count());
 	}
@@ -130,14 +130,14 @@ class DuvidaTests {
 	void deveMarcarDuvidaComoRespondidaEAtualizarListagem() throws Exception {
 		Duvida duvida = criarDuvidaPendente(criarInscricaoFicticia());
 
-		mockMvc.perform(post("/duvidas/{id}/responder", duvida.getId()))
+		mockMvc.perform(post("/modulos/duvidas/{id}/responder", duvida.getId()))
 				.andExpect(status().is3xxRedirection())
-				.andExpect(redirectedUrl("/duvidas"))
+				.andExpect(redirectedUrl("/modulos/duvidas"))
 				.andExpect(flash().attributeExists("mensagem"));
 
 		assertTrue(duvidaRepository.findById(duvida.getId()).orElseThrow().isRespondida());
 
-		mockMvc.perform(get("/duvidas"))
+		mockMvc.perform(get("/modulos/duvidas"))
 				.andExpect(status().isOk())
 				.andExpect(content().string(containsString("Respondida")))
 				.andExpect(content().string(not(containsString("Marcar como respondida"))));
@@ -150,7 +150,7 @@ class DuvidaTests {
 	void naoDevePermitirDuvidaComTextoVazio() throws Exception {
 		criarInscricaoFicticia();
 
-		mockMvc.perform(post("/duvidas")
+		mockMvc.perform(post("/modulos/duvidas")
 				.param("email", EMAIL)
 				.param("texto", "   "))
 				.andExpect(status().isOk())
@@ -166,7 +166,7 @@ class DuvidaTests {
 	void naoDevePermitirDuvidaComTextoMaiorQueLimite() throws Exception {
 		criarInscricaoFicticia();
 
-		mockMvc.perform(post("/duvidas")
+		mockMvc.perform(post("/modulos/duvidas")
 				.param("email", EMAIL)
 				.param("texto", "a".repeat(501)))
 				.andExpect(status().isOk())
@@ -179,7 +179,7 @@ class DuvidaTests {
 	// E-mail em branco: não grava
 	@Test
 	void naoDevePermitirDuvidaSemEmail() throws Exception {
-		mockMvc.perform(post("/duvidas")
+		mockMvc.perform(post("/modulos/duvidas")
 				.param("email", "  ")
 				.param("texto", TEXTO))
 				.andExpect(status().isOk())
@@ -194,7 +194,7 @@ class DuvidaTests {
 	void naoDeveRegistrarDuvidaParaParticipanteInexistente() throws Exception {
 		criarInscricaoFicticia();
 
-		mockMvc.perform(post("/duvidas")
+		mockMvc.perform(post("/modulos/duvidas")
 				.param("email", "ninguem@exemplo.com")
 				.param("texto", TEXTO))
 				.andExpect(status().isOk())
@@ -212,9 +212,9 @@ class DuvidaTests {
 		duvida.setRespondida(true);
 		duvidaRepository.save(duvida);
 
-		mockMvc.perform(post("/duvidas/{id}/responder", duvida.getId()))
+		mockMvc.perform(post("/modulos/duvidas/{id}/responder", duvida.getId()))
 				.andExpect(status().is3xxRedirection())
-				.andExpect(redirectedUrl("/duvidas"))
+				.andExpect(redirectedUrl("/modulos/duvidas"))
 				.andExpect(flash().attribute("erro", "Esta dúvida já foi respondida."));
 
 		assertTrue(duvidaRepository.findById(duvida.getId()).orElseThrow().isRespondida());
@@ -223,9 +223,9 @@ class DuvidaTests {
 	// Responder uma dúvida que não existe: mensagem amigável, sem erro 500
 	@Test
 	void deveTratarRespostaDeDuvidaInexistente() throws Exception {
-		mockMvc.perform(post("/duvidas/{id}/responder", 99999L))
+		mockMvc.perform(post("/modulos/duvidas/{id}/responder", 99999L))
 				.andExpect(status().is3xxRedirection())
-				.andExpect(redirectedUrl("/duvidas"))
+				.andExpect(redirectedUrl("/modulos/duvidas"))
 				.andExpect(flash().attribute("erro", "Dúvida não encontrada."));
 	}
 }

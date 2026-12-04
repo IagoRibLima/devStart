@@ -15,7 +15,7 @@
         <nav class="duvidas-nav" aria-label="Navegação principal">
             <a th:href="@{/}">Nova inscrição</a>
             <a th:href="@{/inscricoes}">Inscrições</a>
-            <a th:href="@{/duvidas}" class="nav-active">Dúvidas</a>
+            <a th:href="@{/modulos/duvidas}" class="nav-active">Dúvidas</a>
         </nav>
     </div>
 </header>
@@ -27,7 +27,7 @@
             <h1>Dúvidas da masterclass</h1>
             <p class="duvidas-subtitulo">Registre suas perguntas e acompanhe se já foram respondidas.</p>
         </div>
-        <a th:href="@{/duvidas/nova}" class="btn-duvidas">Registrar nova dúvida</a>
+        <a th:href="@{/modulos/duvidas/nova}" class="btn-duvidas">Registrar nova dúvida</a>
     </div>
 
     <div class="duvidas-alerta duvidas-alerta-sucesso" role="status"
@@ -68,7 +68,7 @@
                         <td th:text="${#temporals.format(d.dataHoraCriacao, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
                         <td>
                             <form th:unless="${d.respondida}"
-                                  th:action="@{/duvidas/{id}/responder(id=${d.id})}"
+                                  th:action="@{/modulos/duvidas/{id}/responder(id=${d.id})}"
                                   method="post" data-envio-unico>
                                 <button type="submit" class="btn-duvidas btn-duvidas-pequeno">Marcar como respondida</button>
                             </form>

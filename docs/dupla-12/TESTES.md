@@ -32,13 +32,13 @@ A classe `DuvidaTests` usa um banco H2 **em memória** (não altera a pasta `dat
    - E-mail: `lucas.almeida@exemplo.com`
 
 ### Passos
-1. Abrir `http://localhost:8080/duvidas/nova`.
+1. Abrir `http://localhost:8080/modulos/duvidas/nova`.
 2. Digitar o e-mail `lucas.almeida@exemplo.com` e a dúvida `A masterclass será gravada?`.
 3. Clicar em **Enviar dúvida**.
 4. Na listagem, conferir a nova linha e clicar em **Marcar como respondida**.
 
 ### Resultado esperado
-- Após o envio, redireciona para `/duvidas` com a mensagem "Dúvida registrada com sucesso.".
+- Após o envio, redireciona para `/modulos/duvidas` com a mensagem "Dúvida registrada com sucesso.".
 - A dúvida aparece com a situação **Pendente**, o nome do participante e a data/hora.
 - Após clicar em responder, aparece "Dúvida marcada como respondida.", a situação muda para **Respondida** e o botão
   desaparece da linha.
@@ -47,20 +47,20 @@ A classe `DuvidaTests` usa um banco H2 **em memória** (não altera a pasta `dat
 ## 2. Testes de validação e exceção
 
 ### Cenário A — texto vazio (manual)
-1. Em `/duvidas/nova`, informar um e-mail cadastrado e deixar o texto em branco (ou só com espaços).
+1. Em `/modulos/duvidas/nova`, informar um e-mail cadastrado e deixar o texto em branco (ou só com espaços).
 2. Enviar.
 
 **Esperado:** o formulário volta com o aviso "Informe o texto da dúvida.", o e-mail continua preenchido e **nenhuma
 linha** é criada na tabela `duvida`.
 
 ### Cenário B — e-mail não cadastrado (manual)
-1. Em `/duvidas/nova`, informar `ninguem@exemplo.com` e um texto válido.
+1. Em `/modulos/duvidas/nova`, informar `ninguem@exemplo.com` e um texto válido.
 2. Enviar.
 
 **Esperado:** o formulário volta com "Participante não encontrado. Confira o e-mail informado." e nada é gravado.
 
 ### Cenário C — responder uma dúvida já respondida (automatizado)
-Coberto por `naoDeveResponderNovamenteDuvidaJaRespondida`. Para reproduzir à mão: abrir `/duvidas` em duas abas,
+Coberto por `naoDeveResponderNovamenteDuvidaJaRespondida`. Para reproduzir à mão: abrir `/modulos/duvidas` em duas abas,
 responder a dúvida na primeira e clicar no botão da segunda.
 
 **Esperado:** a listagem exibe "Esta dúvida já foi respondida." e o registro permanece inalterado.
