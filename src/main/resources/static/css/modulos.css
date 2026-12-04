@@ -1,0 +1,114 @@
+/* ==========================================================================
+   PÁGINA DE MÓDULOS (painel de funcionalidades)
+   Todas as regras usam o prefixo "modulos-" para não afetar as demais páginas.
+   Reaproveita as variáveis do style.css.
+   ========================================================================== */
+
+/* 1. CABEÇALHO */
+.modulos-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.modulos-logo {
+    text-decoration: none;
+}
+
+.modulos-nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.modulos-nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.modulos-nav a:hover,
+.modulos-nav a.nav-active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 2. ESTRUTURA */
+.modulos-main {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.modulos-topo {
+    margin-bottom: 28px;
+}
+
+.modulos-topo h1 {
+    font-size: 2rem;
+    color: #111827;
+}
+
+.modulos-subtitulo {
+    color: var(--text-light);
+}
+
+/* 3. GRADE DE CARDS */
+.modulos-grade {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.modulos-card-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 20px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.modulos-card-link:hover,
+.modulos-card-link:focus-visible {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+.modulos-card-link h2 {
+    font-size: 1.15rem;
+}
+
+.modulos-card-link p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+.modulos-numero {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.modulos-acessar {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* 4. VOLTAR */
+.modulos-voltar {
+    margin-top: 30px;
+}
+
+.modulos-voltar a {
+    color: var(--primary-color);
+}
