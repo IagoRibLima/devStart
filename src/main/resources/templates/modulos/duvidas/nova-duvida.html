@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar dúvida - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/duvidas.css}">
+</head>
+<body>
+
+<header id="main-header">
+    <div class="container duvidas-header-inner">
+        <a th:href="@{/}" class="logo-text duvidas-logo">🚀 DevStart Academy</a>
+        <nav class="duvidas-nav" aria-label="Navegação principal">
+            <a th:href="@{/}">Nova inscrição</a>
+            <a th:href="@{/inscricoes}">Inscrições</a>
+            <a th:href="@{/modulos/duvidas}" class="nav-active">Dúvidas</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container duvidas-main">
+
+    <div>
+        <h1 style="font-size: 1.9rem; color: #111827;">Registrar dúvida</h1>
+        <p class="duvidas-subtitulo">Escolha o participante e escreva sua pergunta sobre a masterclass.</p>
+    </div>
+
+    <div class="duvidas-alerta duvidas-alerta-erro" role="alert"
+         th:if="${erro}" th:text="${erro}"></div>
+
+    <section class="duvidas-card duvidas-card-estreito">
+        <form th:action="@{/modulos/duvidas}" method="post" data-envio-unico>
+
+            <div class="form-group">
+                <label for="email">E-mail do participante</label>
+                <input type="email" id="email" name="email" required maxlength="255"
+                       placeholder="exemplo@email.com" th:value="${email}">
+            </div>
+
+            <div class="form-group">
+                <label for="texto">Sua dúvida</label>
+                <textarea id="texto" name="texto" rows="5" maxlength="500"
+                          placeholder="Escreva aqui sua pergunta..."
+                          th:text="${texto}"></textarea>
+                <span id="contador-texto" class="duvidas-contador">0 / 500 caracteres</span>
+            </div>
+
+            <div class="duvidas-acoes">
+                <button type="submit" class="btn-duvidas">Enviar dúvida</button>
+                <a th:href="@{/modulos/duvidas}" class="btn-duvidas btn-duvidas-secundario">Voltar</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer id="main-footer">
+    <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+    <p>Módulo de Registro de Dúvidas.</p>
+</footer>
+
+<script th:src="@{/js/duvidas.js}"></script>
+</body>
+</html>

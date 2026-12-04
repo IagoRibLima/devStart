@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de interesses - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/interesses.css}">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container interesses-header">
+            <a th:href="@{/}" class="logo-text interesses-logo">🚀 DevStart Academy</a>
+            <nav class="interesses-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/interesses}" class="ativo">Lista de interesses</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container interesses-main">
+        <div>
+            <h1>Lista de interesses</h1>
+            <p class="interesses-subtitulo">
+                Escolha a trilha de interesse de cada inscrição. Cada inscrição tem uma única trilha;
+                registrar de novo troca a escolha anterior.
+            </p>
+        </div>
+
+        <div class="interesses-alerta sucesso" role="status" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+        <div class="interesses-alerta erro" role="alert" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+        <div class="interesses-grid">
+            <section class="interesses-card" aria-labelledby="titulo-registro">
+                <h2 id="titulo-registro">Registrar trilha</h2>
+
+                <div class="interesses-vazio" th:if="${#lists.isEmpty(inscricoes)}">
+                    <p>Nenhuma inscrição cadastrada ainda.</p>
+                    <a th:href="@{/}" class="interesses-botao">Fazer uma inscrição</a>
+                </div>
+
+                <form th:unless="${#lists.isEmpty(inscricoes)}"
+                      th:action="@{/modulos/interesses}" th:object="${form}" method="post" novalidate>
+
+                    <div class="form-group">
+                        <label for="inscricaoId">Inscrição:</label>
+                        <select id="inscricaoId" th:field="*{inscricaoId}"
+                                th:classappend="${#fields.hasErrors('inscricaoId')} ? 'campo-erro'">
+                            <option value="">Selecione uma inscrição...</option>
+                            <option th:each="inscricao : ${inscricoes}"
+                                    th:value="${inscricao.id}"
+                                    th:text="'#' + ${inscricao.id} + ' · ' + ${inscricao.nome}">#1 · Maria Souza</option>
+                        </select>
+                        <span class="interesses-erro-campo" th:if="${#fields.hasErrors('inscricaoId')}"
+                              th:errors="*{inscricaoId}"></span>
+                    </div>
+
+                    <fieldset class="interesses-trilhas">
+                        <legend>Trilha de interesse:</legend>
+                        <label class="interesses-opcao" th:each="trilha : ${trilhas}">
+                            <input type="radio" th:field="*{trilha}" th:value="${trilha.name()}">
+                            <span th:text="${trilha.descricao}">Frontend</span>
+                        </label>
+                        <span class="interesses-erro-campo" th:if="${#fields.hasErrors('trilha')}"
+                              th:errors="*{trilha}"></span>
+                    </fieldset>
+
+                    <button type="submit" class="interesses-botao">Registrar interesse</button>
+                </form>
+            </section>
+
+            <section class="interesses-card" aria-labelledby="titulo-totais">
+                <div class="interesses-titulo-linha">
+                    <h2 id="titulo-totais">Totais por trilha</h2>
+                    <span class="interesses-contador"
+                          th:text="${totalGeral} + (${totalGeral} == 1 ? ' inscrição' : ' inscrições')">0 inscrições</span>
+                </div>
+
+                <ul class="interesses-totais">
+                    <li th:each="total : ${totais}" th:attr="data-trilha=${total.trilha.name()}">
+                        <div class="interesses-total-linha">
+                            <span class="interesses-total-nome" th:text="${total.trilha.descricao}">Frontend</span>
+                            <span>
+                                <strong class="interesses-total-numero" th:text="${total.total}">0</strong>
+                                <small th:text="'(' + ${total.percentual} + '%)'">(0%)</small>
+                            </span>
+                        </div>
+                        <div class="interesses-barra">
+                            <span th:style="'width: ' + ${total.percentual} + '%'"></span>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="interesses-card" aria-labelledby="titulo-registrados">
+            <h2 id="titulo-registrados">Interesses registrados</h2>
+
+            <div class="interesses-vazio" th:if="${#lists.isEmpty(interesses)}">
+                Nenhum interesse registrado até o momento.
+            </div>
+
+            <div class="interesses-tabela-wrapper" th:unless="${#lists.isEmpty(interesses)}">
+                <table class="interesses-tabela">
+                    <thead>
+                        <tr>
+                            <th>Inscrição</th>
+                            <th>Nome</th>
+                            <th>Trilha</th>
+                            <th>Registrado em</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="interesse : ${interesses}">
+                            <td th:text="'#' + ${interesse.inscricao.id}">#1</td>
+                            <td th:text="${interesse.inscricao.nome}">Maria Souza</td>
+                            <td><span class="interesses-selo" th:text="${interesse.trilha.descricao}">Backend</span></td>
+                            <td th:text="${#temporals.format(interesse.dataRegistro, 'dd/MM/yyyy HH:mm')}">01/12/2026 10:00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+        <p>Módulo Lista de interesses.</p>
+    </footer>
+</body>
+</html>

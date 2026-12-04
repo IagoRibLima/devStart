@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dúvidas - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/duvidas.css}">
+</head>
+<body>
+
+<header id="main-header">
+    <div class="container duvidas-header-inner">
+        <a th:href="@{/}" class="logo-text duvidas-logo">🚀 DevStart Academy</a>
+        <nav class="duvidas-nav" aria-label="Navegação principal">
+            <a th:href="@{/}">Nova inscrição</a>
+            <a th:href="@{/inscricoes}">Inscrições</a>
+            <a th:href="@{/modulos/duvidas}" class="nav-active">Dúvidas</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container duvidas-main">
+
+    <div class="duvidas-topo">
+        <div>
+            <h1>Dúvidas da masterclass</h1>
+            <p class="duvidas-subtitulo">Registre suas perguntas e acompanhe se já foram respondidas.</p>
+        </div>
+        <a th:href="@{/modulos/duvidas/nova}" class="btn-duvidas">Registrar nova dúvida</a>
+    </div>
+
+    <div class="duvidas-alerta duvidas-alerta-sucesso" role="status"
+         th:if="${mensagem}" th:text="${mensagem}"></div>
+    <div class="duvidas-alerta duvidas-alerta-erro" role="alert"
+         th:if="${erro}" th:text="${erro}"></div>
+
+    <section class="duvidas-card" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista" style="margin-bottom: 14px;">
+            Dúvidas registradas
+            <span class="duvidas-total"
+                  th:text="${#lists.size(duvidas)} + (${#lists.size(duvidas)} == 1 ? ' dúvida' : ' dúvidas')">0 dúvidas</span>
+        </h2>
+
+        <div class="duvidas-vazio" th:if="${#lists.isEmpty(duvidas)}">
+            Nenhuma dúvida registrada ainda.
+        </div>
+
+        <div class="duvidas-tabela-wrapper" th:unless="${#lists.isEmpty(duvidas)}">
+            <table class="duvidas-tabela">
+                <thead>
+                    <tr>
+                        <th>Participante</th>
+                        <th>Dúvida</th>
+                        <th>Situação</th>
+                        <th>Registrada em</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="d : ${duvidas}">
+                        <td th:text="${d.participante.nome}">Maria Silva</td>
+                        <td class="duvidas-texto" th:text="${d.texto}">Texto da dúvida</td>
+                        <td>
+                            <span th:class="'status-badge ' + (${d.respondida} ? 'status-respondida' : 'status-pendente')"
+                                  th:text="${d.respondida ? 'Respondida' : 'Pendente'}">Pendente</span>
+                        </td>
+                        <td th:text="${#temporals.format(d.dataHoraCriacao, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+                        <td>
+                            <form th:unless="${d.respondida}"
+                                  th:action="@{/modulos/duvidas/{id}/responder(id=${d.id})}"
+                                  method="post" data-envio-unico>
+                                <button type="submit" class="btn-duvidas btn-duvidas-pequeno">Marcar como respondida</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer id="main-footer">
+    <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+    <p>Módulo de Registro de Dúvidas.</p>
+</footer>
+
+<script th:src="@{/js/duvidas.js}"></script>
+</body>
+</html>
