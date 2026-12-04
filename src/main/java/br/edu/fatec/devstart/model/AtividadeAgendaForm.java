@@ -33,12 +33,7 @@ public class AtividadeAgendaForm {
 
     // Converte o formulário em entidade para salvar no banco
     public AtividadeAgenda paraEntidade() {
-        AtividadeAgenda atividade = new AtividadeAgenda();
-        atividade.setTitulo(titulo);
-        atividade.setInicio(inicio);
-        atividade.setDuracaoMinutos(duracaoMinutos);
-        atividade.setResponsavel(responsavel);
-        return atividade;
+        return new AtividadeAgenda(titulo, inicio, duracaoMinutos, responsavel);
     }
 
     public String getTitulo() {

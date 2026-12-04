@@ -33,7 +33,16 @@ public class AtividadeAgenda {
     @Column(nullable = false, length = 150)
     private String responsavel;
 
-    public AtividadeAgenda() {
+    // Exigido pelo JPA
+    protected AtividadeAgenda() {
+    }
+
+    // Os dados vêm sempre do AtividadeAgendaForm, já validados
+    public AtividadeAgenda(String titulo, LocalDateTime inicio, Integer duracaoMinutos, String responsavel) {
+        this.titulo = titulo;
+        this.inicio = inicio;
+        this.duracaoMinutos = duracaoMinutos;
+        this.responsavel = responsavel;
     }
 
     public Long getId() {
@@ -44,31 +53,15 @@ public class AtividadeAgenda {
         return titulo;
     }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
-
     public LocalDateTime getInicio() {
         return inicio;
-    }
-
-    public void setInicio(LocalDateTime inicio) {
-        this.inicio = inicio;
     }
 
     public Integer getDuracaoMinutos() {
         return duracaoMinutos;
     }
 
-    public void setDuracaoMinutos(Integer duracaoMinutos) {
-        this.duracaoMinutos = duracaoMinutos;
-    }
-
     public String getResponsavel() {
         return responsavel;
-    }
-
-    public void setResponsavel(String responsavel) {
-        this.responsavel = responsavel;
     }
 }
