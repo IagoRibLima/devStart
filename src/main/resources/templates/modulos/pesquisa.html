@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Localizador de Inscrições - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/pesquisa.css}">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container"><span class="logo-text">🚀 DevStart Academy</span></div>
+    </header>
+
+    <main class="container" style="padding-top: 40px;">
+        <h1>Localizador de Inscrições</h1>
+
+        <p th:if="${mensagemErro}" th:text="${mensagemErro}" class="alerta"></p>
+
+        <form th:action="@{/modulos/pesquisa/resultados}" method="get" class="form-group">
+            <label for="termo">Nome ou e-mail</label>
+            <input type="text" id="termo" name="termo" placeholder="Ex.: Maria" maxlength="150">
+            <button type="submit">Pesquisar</button>
+        </form>
+
+        <h2 style="margin-top: 30px;">Pesquisas recentes</h2>
+        <p th:if="${#lists.isEmpty(historico)}">Nenhuma pesquisa realizada ainda.</p>
+        <ul th:unless="${#lists.isEmpty(historico)}">
+            <li th:each="item : ${historico}"
+                th:text="${item.termoBusca + ' (' + item.quantidadeResultados + ' resultado(s))'}"></li>
+        </ul>
+
+        <p style="margin-top: 25px;"><a th:href="@{/inscricoes}">&larr; Voltar</a></p>
+    </main>
+</body>
+</html>
