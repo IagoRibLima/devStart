@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indicadores - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/indicadores.css}">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container ind-header-inner">
+            <a th:href="@{/}" class="logo-text ind-logo-link">🚀 DevStart Academy</a>
+            <nav class="ind-header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/indicadores}" class="ind-nav-active">Indicadores</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container ind-main">
+        <div class="ind-page-header">
+            <h1>Painel de indicadores</h1>
+        </div>
+
+        <div class="ind-alert ind-alert-success" role="status"
+             th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+        <div class="ind-alert ind-alert-error" role="alert"
+             th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+        <section class="ind-cards" aria-label="Indicadores atuais">
+            <div class="ind-card">
+                <span class="ind-card-numero" th:text="${indicadores.totalInscricoes}">0</span>
+                <span class="ind-card-rotulo">Inscrições</span>
+            </div>
+            <div class="ind-card">
+                <span class="ind-card-numero" th:text="${indicadores.totalIniciante}">0</span>
+                <span class="ind-card-rotulo">Iniciante</span>
+            </div>
+            <div class="ind-card">
+                <span class="ind-card-numero" th:text="${indicadores.totalBasico}">0</span>
+                <span class="ind-card-rotulo">Básico</span>
+            </div>
+            <div class="ind-card">
+                <span class="ind-card-numero" th:text="${indicadores.totalIntermediario}">0</span>
+                <span class="ind-card-rotulo">Intermediário</span>
+            </div>
+            <div class="ind-card">
+                <span class="ind-card-numero" th:text="${indicadores.totalAceitaCertificado}">0</span>
+                <span class="ind-card-rotulo">Aceitam certificado</span>
+            </div>
+            <div class="ind-card ind-card-destaque">
+                <span class="ind-card-numero" th:text="${indicadores.percentualCertificado} + '%'">0%</span>
+                <span class="ind-card-rotulo">Certificado / inscrições</span>
+            </div>
+        </section>
+
+        <form class="ind-form-salvar"
+              th:action="@{/modulos/indicadores/salvar}" method="post">
+            <button type="submit" class="ind-botao">Salvar indicadores</button>
+        </form>
+
+        <section class="ind-card ind-historico" aria-labelledby="titulo-historico">
+            <div class="ind-section-title">
+                <h2 id="titulo-historico">Histórico de salvamentos</h2>
+                <span class="ind-badge" th:text="${#lists.size(historico)} + ' registro(s)'">0 registro(s)</span>
+            </div>
+
+            <div class="ind-empty" th:if="${#lists.isEmpty(historico)}">
+                Nenhum indicador salvo.
+            </div>
+
+            <div class="ind-table-wrapper" th:unless="${#lists.isEmpty(historico)}">
+                <table class="ind-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Inscrições</th>
+                            <th>Iniciante</th>
+                            <th>Básico</th>
+                            <th>Intermediário</th>
+                            <th>Aceitam certificado</th>
+                            <th>%</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${historico}">
+                            <td th:text="${#temporals.format(item.dataSalvamento, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td th:text="${item.totalInscricoes}"></td>
+                            <td th:text="${item.totalIniciante}"></td>
+                            <td th:text="${item.totalBasico}"></td>
+                            <td th:text="${item.totalIntermediario}"></td>
+                            <td th:text="${item.totalAceitaCertificado}"></td>
+                            <td th:text="${item.percentualCertificado} + '%'"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
