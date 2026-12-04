@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- dupla 7 - comunicados - Murilo e Sarah -->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicados - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/comunicados.css}">
+</head>
+<body>
+    <!-- menu do topo, igual nas tres paginas -->
+    <header id="main-header">
+        <div class="container header-inner">
+            <a th:href="@{/}" class="logo-text logo-link">🚀 DevStart Academy</a>
+            <nav class="header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/comunicados}" class="nav-active">Comunicados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container comunicados-main">
+        <div class="comunicados-topo">
+            <div>
+                <h1>Central de comunicados</h1>
+                <p class="comunicados-subtitulo">Avisos oficiais da masterclass, do mais recente para o mais antigo.</p>
+            </div>
+            <div class="comunicados-acoes">
+                <a th:href="@{/modulos/comunicados/novo}" class="btn-primary">Novo comunicado</a>
+                <a th:href="@{/modulos/comunicados/gerenciar}" class="btn-contorno">Gerenciar</a>
+            </div>
+        </div>
+
+        <!-- mensagem verde, so aparece depois de salvar -->
+        <div class="alert alert-sucesso" role="status" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+
+        <!-- se nao tiver nenhum comunicado ativo mostra essa frase -->
+        <p class="estado-vazio" th:if="${#lists.isEmpty(comunicados)}">Nenhum comunicado publicado no momento.</p>
+
+        <!-- o controller ja manda so os ativos -->
+        <!-- th:each repete o card pra cada comunicado da lista -->
+        <div class="lista-comunicados" th:unless="${#lists.isEmpty(comunicados)}">
+            <article class="comunicado-card" th:each="comunicado : ${comunicados}">
+                <p class="comunicado-data"
+                   th:text="${#temporals.format(comunicado.dataCriacao, 'dd/MM/yyyy HH:mm')}">03/12/2026 14:00</p>
+                <h2 th:text="${comunicado.titulo}">Título do comunicado</h2>
+                <p class="comunicado-mensagem" th:text="${comunicado.mensagem}">Texto do comunicado.</p>
+            </article>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

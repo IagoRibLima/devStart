@@ -1,0 +1,317 @@
+/* ==========================================================================
+   Estilos específicos do módulo de Controle de Presença (Dupla 04)
+   Reaproveita as variáveis e o padrão visual definidos em style.css
+   Todas as classes usam o prefixo "pres-" para não conflitar com outros módulos
+   ========================================================================== */
+
+.pres-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.pres-logo-link {
+    text-decoration: none;
+}
+
+.pres-header-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.pres-header-nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.pres-header-nav a:hover,
+.pres-header-nav a.pres-nav-active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.pres-main {
+    padding-top: 36px;
+    padding-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.pres-page-header h1 {
+    font-size: 1.9rem;
+    line-height: 1.25;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.pres-subtitle {
+    color: var(--text-light);
+    font-size: 0.98rem;
+}
+
+/* Alertas */
+.pres-alert {
+    padding: 14px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.pres-alert-success {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: var(--secondary-color);
+    color: #065f46;
+}
+
+.pres-alert-error {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+    color: #991b1b;
+}
+
+/* Totais */
+.pres-resumo {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.pres-resumo-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.pres-resumo-numero {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+
+.pres-resumo-presente .pres-resumo-numero {
+    color: var(--secondary-color);
+}
+
+.pres-resumo-ausente .pres-resumo-numero {
+    color: #dc2626;
+}
+
+.pres-resumo-rotulo {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-light);
+}
+
+/* Cards e títulos de seção */
+.pres-card {
+    background-color: var(--bg-card);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.pres-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.pres-section-title h2 {
+    font-size: 1.25rem;
+    color: #111827;
+}
+
+.pres-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.pres-badge-presente {
+    background-color: #ecfdf5;
+    color: var(--secondary-color);
+}
+
+.pres-badge-ausente {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+.pres-id-badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: #eef2ff;
+    color: var(--primary-color);
+    border: 1px solid #c7d2fe;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.pres-empty {
+    padding: 20px;
+    border-radius: 8px;
+    background-color: var(--bg-body);
+    border: 1px dashed var(--border-color);
+    color: var(--text-light);
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+/* Tabelas */
+.pres-table-wrapper {
+    overflow-x: auto;
+}
+
+.pres-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.pres-table th,
+.pres-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.pres-table th {
+    background-color: var(--bg-body);
+    color: var(--text-light);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.pres-table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* Botões */
+.pres-btn-presente {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ecfdf5;
+    color: var(--secondary-color);
+    border: 1px solid #a7f3d0;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.pres-btn-presente:hover {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+}
+
+.pres-btn-primario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.pres-btn-primario:hover {
+    background-color: var(--primary-hover);
+}
+
+.pres-btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: var(--text-color);
+    padding: 12px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.pres-btn-secundario:hover {
+    background-color: var(--bg-body);
+    border-color: #d1d5db;
+}
+
+/* Página de erro / não encontrado */
+.pres-erro-card {
+    max-width: 620px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.pres-erro-badge {
+    display: inline-block;
+    background-color: #fef2f2;
+    color: #dc2626;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.pres-erro-card h1 {
+    font-size: 1.75rem;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+.pres-erro-card p {
+    color: var(--text-light);
+    margin-bottom: 24px;
+}
+
+.pres-erro-acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (min-width: 700px) {
+    .pres-resumo {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
