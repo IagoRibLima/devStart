@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edição Cadastral - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/cadastros.css}">
+</head>
+<body>
+    <!-- Cabeçalho padrão com navegação do módulo -->
+    <header id="main-header">
+        <div class="container header-inner">
+            <a th:href="@{/}" class="logo-text logo-link">🚀 DevStart Academy</a>
+            <nav class="header-nav" aria-label="Navegação principal">
+                <a th:href="@{/}">Nova inscrição</a>
+                <a th:href="@{/inscricoes}">Inscrições</a>
+                <a th:href="@{/modulos/cadastros}" class="nav-active">Edição cadastral</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container cadastro-main">
+        <div class="page-header">
+            <div>
+                <h1>Central de edição cadastral</h1>
+                <p class="page-subtitle">
+                    Localize um participante pelo ID ou selecione diretamente na tabela abaixo para editar dados e consultar auditoria.
+                </p>
+            </div>
+        </div>
+
+        <!-- Alerta amigável exibido quando o ID informado na busca for inválido -->
+        <div class="alert alert-error" role="alert" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+        <!-- Card de busca rápida pelo ID -->
+        <section class="card" aria-labelledby="titulo-busca-id">
+            <h2 id="titulo-busca-id">Localizar participante pelo ID</h2>
+            <p class="card-description">
+                Digite o número do ID da inscrição para abrir diretamente a tela de edição e auditoria.
+            </p>
+
+            <form th:action="@{/modulos/cadastros/buscar}" method="get" class="busca-id-form" novalidate>
+                <div class="busca-id-campo">
+                    <label for="busca-id">ID do participante:</label>
+                    <input type="text"
+                           id="busca-id"
+                           name="id"
+                           inputmode="numeric"
+                           placeholder="Ex.: 1">
+                </div>
+                <button type="submit" class="btn-primary">Abrir edição</button>
+            </form>
+        </section>
+
+        <!-- Listagem dos participantes cadastrados com acesso rápido ao botão Editar -->
+        <section class="card" aria-labelledby="titulo-lista-participantes">
+            <div class="section-title-row">
+                <h2 id="titulo-lista-participantes">Participantes cadastrados</h2>
+                <span class="badge-count"
+                      th:text="${#lists.size(inscricoes)} + (${#lists.size(inscricoes)} == 1 ? ' participante' : ' participantes')">
+                    0 participantes
+                </span>
+            </div>
+            <p class="card-description">
+                Clique em <strong>Editar</strong> para atualizar nome, e-mail ou telefone com registro de auditoria.
+            </p>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(inscricoes)}">
+                <p>Nenhuma inscrição cadastrada ainda.</p>
+                <div class="not-found-actions" style="margin-top: 14px;">
+                    <a th:href="@{/}" class="btn-primary">Realizar primeira inscrição</a>
+                </div>
+            </div>
+
+            <div class="table-wrapper" th:unless="${#lists.isEmpty(inscricoes)}">
+                <table class="auditoria-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Telefone</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="inscricao : ${inscricoes}">
+                            <td><span class="id-badge" th:text="'#' + ${inscricao.id}">#1</span></td>
+                            <td th:text="${inscricao.nome}">Lucas Almeida</td>
+                            <td th:text="${inscricao.email}">lucas.almeida@exemplo.com</td>
+                            <td th:text="${#strings.isEmpty(inscricao.telefone) ? 'Não informado' : inscricao.telefone}">
+                                (12) 99111-2222
+                            </td>
+                            <td>
+                                <a th:href="@{/modulos/cadastros/{id}/editar(id=${inscricao.id})}"
+                                   class="btn-table-edit">
+                                    Editar
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+        <p>Módulo de Edição Cadastral com Auditoria.</p>
+    </footer>
+</body>
+</html>

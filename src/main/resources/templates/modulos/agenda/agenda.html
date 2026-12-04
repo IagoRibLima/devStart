@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Agenda da Masterclass</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/agenda.css}">
+</head>
+
+<body>
+
+    <header id="main-header">
+        <div class="container">
+            <span class="logo-text">🚀 DevStart Academy</span>
+        </div>
+    </header>
+
+    <main class="container agenda-page">
+
+        <div class="agenda-heading">
+
+            <h1>Agenda da Masterclass</h1>
+
+            <a class="agenda-button"
+               th:href="@{/modulos/agenda/novo}">
+                + Nova atividade
+            </a>
+
+        </div>
+
+        <!-- Mensagem de sucesso -->
+
+        <p class="agenda-success"
+           th:if="${mensagem}"
+           th:text="${mensagem}">
+        </p>
+
+        <!-- Formulário de cadastro -->
+
+        <section class="agenda-card agenda-form"
+                 th:if="${mostrarFormulario}">
+
+            <h2>Cadastrar atividade</h2>
+
+            <form th:action="@{/modulos/agenda}"
+                  th:object="${atividade}"
+                  method="post">
+
+                <div class="form-group">
+
+                    <label for="titulo">Título</label>
+
+                    <input type="text"
+                           th:field="*{titulo}"
+                           maxlength="150"
+                           required>
+
+                    <small class="agenda-error"
+                           th:errors="*{titulo}">
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="inicio">
+                        Data e horário de início
+                    </label>
+
+                    <input type="datetime-local"
+                           th:field="*{inicio}"
+                           required>
+
+                    <small class="agenda-error"
+                           th:errors="*{inicio}">
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="duracaoMinutos">
+                        Duração em minutos
+                    </label>
+
+                    <input type="number"
+                           th:field="*{duracaoMinutos}"
+                           min="1"
+                           step="1"
+                           required>
+
+                    <small class="agenda-error"
+                           th:errors="*{duracaoMinutos}">
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="responsavel">
+                        Responsável
+                    </label>
+
+                    <input type="text"
+                           th:field="*{responsavel}"
+                           maxlength="150"
+                           required>
+
+                    <small class="agenda-error"
+                           th:errors="*{responsavel}">
+                    </small>
+
+                </div>
+
+                <button id="btn-submit" type="submit">
+                    Cadastrar atividade
+                </button>
+
+                <a class="agenda-back"
+                   th:href="@{/modulos/agenda}">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </section>
+
+        <!-- Listagem das atividades -->
+
+        <section class="agenda-card">
+
+            <h2>Atividades cadastradas</h2>
+
+            <p th:if="${#lists.isEmpty(atividades)}">
+                Nenhuma atividade cadastrada.
+            </p>
+
+            <div class="agenda-table-wrap"
+                 th:unless="${#lists.isEmpty(atividades)}">
+
+                <table class="agenda-table">
+
+                    <thead>
+                        <tr>
+                            <th>Atividade</th>
+                            <th>Início</th>
+                            <th>Duração</th>
+                            <th>Responsável</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="atividade : ${atividades}">
+
+                            <td th:text="${atividade.titulo}"></td>
+
+                            <td th:text="${#temporals.format(atividade.inicio, 'dd/MM/yyyy HH:mm')}"></td>
+
+                            <td th:text="|${atividade.duracaoMinutos} min|"></td>
+
+                            <td th:text="${atividade.responsavel}"></td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <a class="agenda-back" th:href="@{/}">
+            Voltar à página inicial
+        </a>
+
+    </main>
+
+</body>
+</html>
