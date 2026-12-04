@@ -1,0 +1,109 @@
+/* Estrutura da página */
+.agenda-page {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Cabeçalho da agenda */
+.agenda-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* Cards do formulário e da listagem */
+.agenda-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.agenda-card h2 {
+    margin-bottom: 20px;
+}
+
+/* Botão de nova atividade */
+.agenda-button {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.agenda-button:hover {
+    background: var(--primary-hover);
+}
+
+/* Tabela de atividades */
+.agenda-table-wrap {
+    overflow-x: auto;
+}
+
+.agenda-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.agenda-table th,
+.agenda-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.agenda-table th {
+    background: var(--bg-body);
+}
+
+.agenda-table tbody tr:hover {
+    background: var(--bg-body);
+}
+
+/* Formulário de cadastro */
+.agenda-form {
+    max-width: 640px;
+    margin: 0 auto 24px;
+}
+
+.agenda-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font: inherit;
+}
+
+/* Mensagens de erro */
+.agenda-error {
+    color: #b91c1c;
+    font-size: 0.85rem;
+}
+
+/* Mensagem de sucesso */
+.agenda-success {
+    color: #166534;
+    background: #ecfdf5;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+/* Links para voltar e cancelar */
+.agenda-back {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--primary-hover);
+    text-decoration: none;
+}
+
+.agenda-back:hover {
+    text-decoration: underline;
+}
