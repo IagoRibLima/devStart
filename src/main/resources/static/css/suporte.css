@@ -1,0 +1,350 @@
+/* ==========================================================================
+   MÓDULO DE SOLICITAÇÕES DE SUPORTE
+   Todas as regras usam o prefixo "suporte-" (ou ficam dentro de .suporte-pagina)
+   para não afetar as demais páginas. Reaproveita as variáveis do style.css.
+   ========================================================================== */
+
+/* 1. CABEÇALHO */
+.suporte-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.suporte-logo {
+    text-decoration: none;
+}
+
+.suporte-nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.suporte-nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.suporte-nav a:hover,
+.suporte-nav a.nav-active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 2. ESTRUTURA DA PÁGINA */
+.suporte-main {
+    padding-top: 36px;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.suporte-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.suporte-topo h1 {
+    font-size: 1.9rem;
+    line-height: 1.25;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.suporte-subtitulo {
+    color: var(--text-light);
+    font-size: 0.98rem;
+}
+
+.suporte-contador-abertas {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.suporte-contador-abertas strong {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.suporte-grade {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (min-width: 960px) {
+    .suporte-grade {
+        grid-template-columns: minmax(320px, 400px) 1fr;
+    }
+}
+
+/* 3. CARDS */
+.suporte-card {
+    background-color: var(--bg-card);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    min-width: 0;
+}
+
+.suporte-card h2 {
+    font-size: 1.25rem;
+    color: #111827;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.suporte-card-formulario h2 {
+    margin-bottom: 4px;
+}
+
+.suporte-ajuda {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+}
+
+/* 4. ALERTAS */
+.suporte-alerta {
+    padding: 14px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.suporte-alerta-sucesso {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: var(--secondary-color);
+    color: #065f46;
+}
+
+.suporte-alerta-erro {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+    color: #991b1b;
+}
+
+/* 5. BOTÕES */
+.btn-suporte {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-suporte:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-suporte:focus-visible {
+    outline: 3px solid rgba(99, 102, 241, 0.4);
+    outline-offset: 2px;
+}
+
+.btn-suporte:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-suporte-pequeno {
+    padding: 7px 14px;
+    font-size: 0.85rem;
+}
+
+.btn-suporte-secundario {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-suporte-secundario:hover {
+    background-color: #eef2ff;
+}
+
+.suporte-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* 6. FORMULÁRIO (complementa o .form-group do style.css só nesta página) */
+.suporte-pagina .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.suporte-pagina .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.suporte-contador {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-align: right;
+}
+
+.suporte-contador.suporte-contador-limite {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* 7. LISTAGEM DAS SOLICITAÇÕES */
+.suporte-total {
+    display: inline-block;
+    background-color: #eef2ff;
+    color: var(--primary-hover);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.suporte-vazio {
+    padding: 24px;
+    border-radius: 8px;
+    background-color: var(--bg-body);
+    border: 1px dashed var(--border-color);
+    color: var(--text-light);
+    text-align: center;
+}
+
+.suporte-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.suporte-item {
+    border: 1px solid var(--border-color);
+    border-left-width: 4px;
+    border-radius: 8px;
+    padding: 16px 18px;
+    background-color: var(--bg-card);
+}
+
+.suporte-item-aberta {
+    border-left-color: #f59e0b;
+}
+
+.suporte-item-resolvida {
+    border-left-color: var(--secondary-color);
+    background-color: var(--bg-body);
+}
+
+.suporte-item-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.suporte-assunto {
+    font-size: 1.05rem;
+    color: #111827;
+    overflow-wrap: anywhere;
+}
+
+/* Texto escrito pelo usuário: quebra palavras longas e respeita Enter */
+.suporte-descricao {
+    color: var(--text-color);
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 12px;
+}
+
+.suporte-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-size: 0.85rem;
+}
+
+.suporte-detalhes dt {
+    color: var(--text-light);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-weight: 600;
+}
+
+.suporte-detalhes dd {
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.suporte-email {
+    color: var(--text-light);
+    overflow-wrap: anywhere;
+}
+
+.suporte-form-resolver {
+    margin-top: 14px;
+}
+
+/* Etiqueta de status */
+.suporte-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.suporte-status-aberta {
+    background-color: #fffbeb;
+    color: #b45309;
+}
+
+.suporte-status-resolvida {
+    background-color: #ecfdf5;
+    color: #047857;
+}

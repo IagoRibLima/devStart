@@ -1,0 +1,250 @@
+.duvidas-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.duvidas-logo {
+    text-decoration: none;
+}
+
+.duvidas-nav {
+    display: flex;
+    gap: 18px;
+}
+
+.duvidas-nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.duvidas-nav a:hover,
+.duvidas-nav a.nav-active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 2. ESTRUTURA DA PÁGINA */
+.duvidas-main {
+    padding-top: 36px;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.duvidas-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.duvidas-topo h1 {
+    font-size: 1.9rem;
+    line-height: 1.25;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.duvidas-subtitulo {
+    color: var(--text-light);
+    font-size: 0.98rem;
+}
+
+/* 3. CARDS */
+.duvidas-card {
+    background-color: var(--bg-card);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.duvidas-card-estreito {
+    max-width: 640px;
+}
+
+/* 4. ALERTAS (mensagem de sucesso e de erro) */
+.duvidas-alerta {
+    padding: 14px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.duvidas-alerta-sucesso {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: var(--secondary-color);
+    color: #065f46;
+}
+
+.duvidas-alerta-erro {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+    color: #991b1b;
+}
+
+/* 5. BOTÕES */
+.btn-duvidas {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-duvidas:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-duvidas:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-duvidas-pequeno {
+    padding: 7px 14px;
+    font-size: 0.85rem;
+}
+
+.btn-duvidas-secundario {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-duvidas-secundario:hover {
+    background-color: #eef2ff;
+}
+
+.duvidas-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* 6. FORMULÁRIO (complementa o .form-group do style.css) */
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.duvidas-contador {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-align: right;
+}
+
+.duvidas-contador.contador-limite {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* 7. LISTAGEM DE DÚVIDAS */
+.duvidas-total {
+    display: inline-block;
+    background-color: #ecfdf5;
+    color: var(--secondary-color);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.duvidas-vazio {
+    padding: 24px;
+    border-radius: 8px;
+    background-color: var(--bg-body);
+    border: 1px dashed var(--border-color);
+    color: var(--text-light);
+    text-align: center;
+}
+
+.duvidas-tabela-wrapper {
+    overflow-x: auto;
+}
+
+.duvidas-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.duvidas-tabela th,
+.duvidas-tabela td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+}
+
+.duvidas-tabela th {
+    background-color: var(--bg-body);
+    color: var(--text-light);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.duvidas-tabela tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* Texto escrito pelo usuário: quebra linhas longas e respeita Enter */
+.duvidas-texto {
+    min-width: 220px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Etiqueta de situação */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pendente {
+    background-color: #fffbeb;
+    color: #b45309;
+}
+
+.status-respondida {
+    background-color: #ecfdf5;
+    color: var(--secondary-color);
+}

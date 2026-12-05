@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitações de suporte - DevStart Academy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/suporte.css}">
+</head>
+<body class="suporte-pagina">
+
+<header id="main-header">
+    <div class="container suporte-header-inner">
+        <a th:href="@{/}" class="logo-text suporte-logo">🚀 DevStart Academy</a>
+        <nav class="suporte-nav" aria-label="Navegação principal">
+            <a th:href="@{/}">Nova inscrição</a>
+            <a th:href="@{/inscricoes}">Inscrições</a>
+            <a th:href="@{/modulos/suporte}" class="nav-active" aria-current="page">Suporte</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container suporte-main">
+
+    <div class="suporte-topo">
+        <div>
+            <h1>Solicitações de suporte</h1>
+            <p class="suporte-subtitulo">Abra um pedido de ajuda sobre a masterclass e acompanhe o atendimento.</p>
+        </div>
+        <p class="suporte-contador-abertas">
+            <strong th:text="${totalAbertas}">0</strong>
+            <span th:text="${totalAbertas == 1} ? 'solicitação aberta' : 'solicitações abertas'">solicitações abertas</span>
+        </p>
+    </div>
+
+    <div class="suporte-alerta suporte-alerta-sucesso" role="status"
+         th:if="${mensagem}" th:text="${mensagem}"></div>
+    <div class="suporte-alerta suporte-alerta-erro" role="alert"
+         th:if="${erro}" th:text="${erro}"></div>
+
+    <div class="suporte-grade">
+
+        <section class="suporte-card suporte-card-formulario" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario">Nova solicitação</h2>
+            <p class="suporte-ajuda">Use o mesmo e-mail informado na sua inscrição.</p>
+
+            <form th:action="@{/modulos/suporte}" method="post" data-envio-unico>
+
+                <div class="form-group">
+                    <label for="email">E-mail do participante</label>
+                    <input type="email" id="email" name="email" required maxlength="255"
+                           autocomplete="email" placeholder="exemplo@email.com" th:value="${email}">
+                </div>
+
+                <div class="form-group">
+                    <label for="assunto">Assunto</label>
+                    <input type="text" id="assunto" name="assunto" required maxlength="100"
+                           aria-describedby="contador-assunto"
+                           placeholder="Ex.: Não consigo acessar o material" th:value="${assunto}">
+                    <span id="contador-assunto" class="suporte-contador" aria-live="polite">0 / 100 caracteres</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao" rows="6" required maxlength="1000"
+                              aria-describedby="contador-descricao"
+                              placeholder="Descreva o problema com o máximo de detalhes..."
+                              th:text="${descricao}"></textarea>
+                    <span id="contador-descricao" class="suporte-contador" aria-live="polite">0 / 1000 caracteres</span>
+                </div>
+
+                <div class="suporte-acoes">
+                    <button type="submit" class="btn-suporte">Enviar solicitação</button>
+                    <a th:href="@{/}" class="btn-suporte btn-suporte-secundario">Voltar ao início</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="suporte-card" aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">
+                Solicitações registradas
+                <span class="suporte-total"
+                      th:text="${#lists.size(solicitacoes)} + (${#lists.size(solicitacoes)} == 1 ? ' solicitação' : ' solicitações')">0 solicitações</span>
+            </h2>
+
+            <div class="suporte-vazio" th:if="${#lists.isEmpty(solicitacoes)}">
+                Nenhuma solicitação de suporte registrada.
+            </div>
+
+            <ul class="suporte-lista" th:unless="${#lists.isEmpty(solicitacoes)}">
+                <li th:each="s : ${solicitacoes}"
+                    th:class="'suporte-item ' + (${s.resolvida} ? 'suporte-item-resolvida' : 'suporte-item-aberta')">
+                    <article th:attr="aria-labelledby='assunto-' + ${s.id}">
+                        <div class="suporte-item-cabecalho">
+                            <h3 th:id="'assunto-' + ${s.id}" class="suporte-assunto" th:text="${s.assunto}">Assunto</h3>
+                            <span th:class="'suporte-status ' + (${s.resolvida} ? 'suporte-status-resolvida' : 'suporte-status-aberta')"
+                                  th:text="${s.resolvida} ? 'Resolvida' : 'Aberta'">Aberta</span>
+                        </div>
+
+                        <p class="suporte-descricao" th:text="${s.descricao}">Descrição da solicitação</p>
+
+                        <dl class="suporte-detalhes">
+                            <div>
+                                <dt>Participante</dt>
+                                <dd>
+                                    <span th:text="${s.participante.nome}">Maria Teste</span>
+                                    <span class="suporte-email" th:text="${s.participante.email}">maria.teste@exemplo.com</span>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Aberta em</dt>
+                                <dd th:text="${#temporals.format(s.dataAbertura, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</dd>
+                            </div>
+                            <div th:if="${s.dataResolucao != null}">
+                                <dt>Resolvida em</dt>
+                                <dd th:text="${#temporals.format(s.dataResolucao, 'dd/MM/yyyy HH:mm')}">01/01/2026 12:00</dd>
+                            </div>
+                        </dl>
+
+                        <form th:unless="${s.resolvida}"
+                              th:action="@{/modulos/suporte/{id}/resolver(id=${s.id})}"
+                              method="post" class="suporte-form-resolver" data-envio-unico>
+                            <button type="submit" class="btn-suporte btn-suporte-pequeno"
+                                    th:attr="aria-label='Marcar como resolvida: ' + ${s.assunto}">Marcar como resolvida</button>
+                        </form>
+                    </article>
+                </li>
+            </ul>
+        </section>
+    </div>
+</main>
+
+<footer id="main-footer">
+    <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+    <p>Módulo de Solicitações de Suporte.</p>
+</footer>
+
+<script th:src="@{/js/suporte.js}"></script>
+</body>
+</html>
