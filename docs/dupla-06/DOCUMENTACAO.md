@@ -228,7 +228,7 @@ somente na tabela própria `avaliacao`.
 
 ### Flyway fora de ordem
 
-A `main` já possui **V9, V12 e V13**. Em um **banco novo**, a V8 é aplicada na ordem correta
+A `main` atual já possui migrações maiores que a V8 (V9 a V14). Em um **banco novo**, a V8 é aplicada na ordem correta
 (validado no build e no teste ao vivo). Em um banco antigo que já aplicou versões maiores, o
 Flyway pode recusar a V8 por ela chegar “atrasada”.
 

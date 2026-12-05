@@ -64,6 +64,6 @@ O `UNIQUE` também cria um índice para a consulta `existsByInscricaoId`, usada 
 - A funcionalidade depende apenas da tabela `inscricao` (V1/V2), já presente na `main`.
 - Nenhuma rota, classe, tabela, template ou classe CSS de outra dupla foi alterada.
 - Para acessar: `http://localhost:8080/modulos/avaliacoes`.
-- **Atenção (Flyway):** a `main` já tem V9, V12 e V13. Em um banco novo a V8 entra na ordem. Em um
+- **Atenção (Flyway):** a `main` atual já possui migrações maiores que a V8 (V9 a V14). Em um banco novo a V8 entra na ordem. Em um
   banco antigo que já aplicou migrações maiores, será necessário `spring.flyway.out-of-order=true`
   (decisão do responsável pelo repositório) ou recriar a pasta `data/`.
